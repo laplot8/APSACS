@@ -1,0 +1,1 @@
+import { Router } from 'express'; import { authenticate } from '../middlewares/auth.middleware'; import { isAdmin } from '../middlewares/role.middleware'; import { syncController } from '../controllers/sync.controller'; const router=Router(); router.put('/:key',authenticate,isAdmin,syncController.sync); export default router;

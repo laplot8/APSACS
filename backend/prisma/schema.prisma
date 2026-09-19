@@ -1,0 +1,375 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                String   @id @default(cuid())
+  name              String
+  email             String   @unique
+  password          String
+  role              String   @default("STUDENT")
+  status            String   @default("PENDING")
+  dateOfBirth       DateTime?
+  batch             String?
+  securityQuestion  String?
+  securityAnswer    String?
+  rejectionReason   String?
+  department        String?
+  designation       String?
+  qualifications    String[] @default([])
+  joiningDate       DateTime?
+  phone             String?
+  address           String?
+  profilePicture    String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  posts             Post[]
+  comments          Comment[]
+  postLikes         PostLike[]
+  pollVotes         PollVote[]
+  sessions          RefreshSession[]
+  resetChallenges   PasswordResetChallenge[]
+  notifications     Notification[]
+  createdPolls       Poll[]
+
+  @@index([status])
+  @@index([role])
+  @@index([createdAt])
+}
+
+model RefreshSession {
+  id               String   @id @default(cuid())
+  userId           String
+  tokenHash        String   @unique
+  expiresAt        DateTime
+  revokedAt        DateTime?
+  createdAt        DateTime @default(now())
+  lastUsedAt       DateTime @default(now())
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, revokedAt])
+  @@index([expiresAt])
+}
+
+model PasswordResetChallenge {
+  id              String   @id @default(cuid())
+  userId          String
+  challengeHash   String   @unique
+  resetHash       String?  @unique
+  expiresAt       DateTime
+  verifiedAt      DateTime?
+  usedAt          DateTime?
+  attemptCount    Int      @default(0)
+  createdAt       DateTime @default(now())
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  type      String
+  title     String
+  message   String
+  userId    String?
+  read      Boolean  @default(false)
+  viewed    Boolean  @default(false)
+  data      Json?
+  createdAt DateTime @default(now())
+  user      User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, read])
+  @@index([createdAt])
+}
+
+model Teacher {
+  id            String   @id @default(cuid())
+  name          String
+  designation   String
+  department    String
+  qualification String
+  experience    Int      @default(0)
+  achievement   String?
+  email         String   @unique
+  photo         String?
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([department, active])
+  @@index([name])
+}
+
+model Department {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model GalleryCategory {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+
+model HomeContent {
+  id        String   @id @default("default")
+  content   Json
+  updatedAt DateTime @updatedAt
+}
+
+model HomeSlider {
+  id        String   @id @default(cuid())
+  title     String
+  subtitle  String
+  cta       String
+  ctaLink   String
+  image     String
+  active    Boolean  @default(true)
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([active, order])
+}
+
+model Announcement {
+  id        String   @id @default(cuid())
+  text      String
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([active, createdAt])
+}
+
+model FeeStructure {
+  id             String   @id @default(cuid())
+  category       String   @unique
+  admissionFee   Float
+  tuitionFee     Float
+  annualCharges  Float
+  transportFee   Float?
+  hostelFee      Float?
+  total          Float
+  active         Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model AdmissionSetting {
+  id             String   @id @default("default")
+  admissionsOpen Boolean  @default(false)
+  academicYear   String
+  startDate      DateTime
+  endDate        DateTime
+  originalEndDate DateTime?
+  extended       Boolean  @default(false)
+  classes        Json
+  contactInfo    Json
+  instructions   Json
+  formUrl        String?
+  formName       String?
+  formUploadedAt DateTime?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model AdmissionApplication {
+  id            String   @id @default(cuid())
+  applicantName String
+  fatherName    String?
+  email         String?
+  phone         String
+  classApplied  String
+  dateOfBirth   DateTime?
+  address       String?
+  notes         String?
+  status        String   @default("PENDING")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  @@index([status, createdAt])
+  @@index([phone])
+}
+
+model UpcomingProgram {
+  id          String   @id @default(cuid())
+  title       String
+  date        String
+  venue       String
+  fullContent String
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  @@index([active, createdAt])
+}
+
+model GalleryItem {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  imageUrl    String
+  category    String
+  date        String
+  uploadedBy  String?
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  @@index([category, active])
+}
+
+model GalleryVideo {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  videoUrl    String
+  thumbnail   String?
+  category    String?
+  date        String?
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model NewsItem {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  content     String
+  summary     String
+  imageUrl    String?
+  date        DateTime @default(now())
+  category    String
+  important   Boolean  @default(false)
+  views       Int      @default(0)
+  likes       Int      @default(0)
+  comments    Int      @default(0)
+  active      Boolean  @default(true)
+  seoTitle    String?
+  seoDescription String?
+  socialImage String?
+  canonicalOverride String?
+  noindex     Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  @@index([active, date])
+  @@index([category, date])
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String?
+  message   String
+  read      Boolean  @default(false)
+  archived  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([archived, read, createdAt])
+}
+
+model SystemSetting {
+  id              String   @id @default("default")
+  siteName        String
+  siteDescription String
+  logo            String?
+  favicon         String?
+  contactEmail    String
+  contactPhone    String
+  address         String
+  primaryColor    String
+  secondaryColor  String
+  socialMedia     Json
+  features        Json
+  maintenance     Json
+  updatedAt       DateTime @updatedAt
+}
+
+model Post {
+  id        String    @id @default(cuid())
+  content   String
+  image     String?
+  videoUrl  String?
+  authorId  String
+  author    User      @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  comments  Comment[]
+  likes     PostLike[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  @@index([authorId, createdAt])
+  @@index([createdAt])
+}
+
+model PostLike {
+  id        String   @id @default(cuid())
+  postId    String
+  userId    String
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  @@unique([postId, userId])
+  @@index([userId])
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  content   String
+  authorId  String
+  postId    String
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  @@index([postId, createdAt])
+  @@index([authorId])
+}
+
+model Poll {
+  id            String       @id @default(cuid())
+  question      String
+  createdById   String
+  createdByName String
+  active        Boolean      @default(true)
+  expiresAt     DateTime?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  options       PollOption[]
+  votes         PollVote[]
+  creator       User         @relation(fields: [createdById], references: [id], onDelete: Cascade)
+  @@index([active, createdAt])
+  @@index([createdById])
+}
+
+model PollOption {
+  id       String     @id @default(cuid())
+  pollId   String
+  text     String
+  order    Int        @default(0)
+  poll     Poll       @relation(fields: [pollId], references: [id], onDelete: Cascade)
+  votes    PollVote[]
+  @@index([pollId, order])
+}
+
+model PollVote {
+  id        String     @id @default(cuid())
+  optionId  String
+  pollId    String
+  userId    String
+  option    PollOption @relation(fields: [optionId], references: [id], onDelete: Cascade)
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  poll      Poll       @relation(fields: [pollId], references: [id], onDelete: Cascade)
+  createdAt DateTime   @default(now())
+  @@unique([pollId, userId])
+  @@index([optionId])
+  @@index([pollId])
+  @@index([userId])
+}

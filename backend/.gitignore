@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.pgdata/
+.env
+.env.*
+!.env.example
+logs/
+uploads/
+*.log
+*.tsbuildinfo

@@ -1,0 +1,46 @@
+import { Router } from 'express';
+import authRoutes from './auth.routes';
+import userRoutes from './user.routes';
+import teacherRoutes from './teacher.routes';
+import newsRoutes from './news.routes';
+import galleryRoutes from './gallery.routes';
+import sliderRoutes from './slider.routes';
+import announcementRoutes from './announcement.routes';
+import feeRoutes from './fee.routes';
+import programRoutes from './program.routes';
+import admissionRoutes from './admission.routes';
+import postRoutes from './post.routes';
+import pollRoutes from './poll.routes';
+import messageRoutes from './message.routes';
+import settingsRoutes from './settings.routes';
+import departmentRoutes from './department.routes';
+import categoryRoutes from './category.routes';
+import syncRoutes from './sync.routes';
+import notificationRoutes from './notification.routes';
+import homeRoutes from './home.routes';
+import mediaRoutes from './media.routes';
+
+const router = Router();
+
+router.use('/auth', authRoutes);
+router.use('/users', userRoutes);
+router.use('/teachers', teacherRoutes);
+router.use('/news', newsRoutes);
+router.use('/gallery', galleryRoutes);
+router.use('/sliders', sliderRoutes);
+router.use('/announcements', announcementRoutes);
+router.use('/fee-structure', feeRoutes);
+router.use('/programs', programRoutes);
+router.use('/admissions', admissionRoutes);
+router.use('/posts', postRoutes);
+router.use('/polls', pollRoutes);
+router.use('/messages', messageRoutes);
+router.use('/settings', settingsRoutes);
+router.use('/departments', departmentRoutes);
+router.use('/categories', categoryRoutes);
+router.use('/sync', syncRoutes);
+router.use('/notifications', notificationRoutes);
+router.use('/home-content', homeRoutes);
+router.use('/media', mediaRoutes);
+
+export default router;

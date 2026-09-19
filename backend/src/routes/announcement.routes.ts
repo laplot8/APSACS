@@ -1,0 +1,2 @@
+import { Router } from 'express'; import { contentController as c } from '../controllers/content.controller'; import { authenticate } from '../middlewares/auth.middleware'; import { isAdmin } from '../middlewares/role.middleware';
+const router=Router(); router.get('/',c.listAnnouncements); router.get('/admin/all',authenticate,isAdmin,c.listAllAnnouncements); router.post('/',authenticate,isAdmin,c.createAnnouncement); router.put('/:id',authenticate,isAdmin,c.updateAnnouncement); router.delete('/:id',authenticate,isAdmin,c.deleteAnnouncement); export default router;

@@ -1,0 +1,39 @@
+{
+  "posts": [
+    {
+      "id": "1",
+      "userId": "2",
+      "userName": "Ali Raza",
+      "userRole": "alumni",
+      "content": "Great memories at APS! Anyone from batch 2015 here?",
+      "image": "",
+      "likes": ["3", "4"],
+      "comments": [
+        {
+          "id": "c1",
+          "userId": "3",
+          "userName": "Sara Khan",
+          "content": "Yes! I was in batch 2015 too!",
+          "createdAt": "2024-01-15T10:30:00Z"
+        }
+      ],
+      "createdAt": "2024-01-15T09:00:00Z"
+    }
+  ],
+  "polls": [
+    {
+      "id": "1",
+      "question": "When should we have the next alumni meet?",
+      "options": [
+        { "id": "o1", "text": "Next month", "votes": ["2", "3"] },
+        { "id": "o2", "text": "After 3 months", "votes": ["4"] },
+        { "id": "o3", "text": "During summer break", "votes": [] }
+      ],
+      "createdBy": "1",
+      "createdByName": "Admin",
+      "createdAt": "2024-01-10T08:00:00Z",
+      "expiresAt": "2024-02-10T08:00:00Z",
+      "active": true
+    }
+  ]
+}

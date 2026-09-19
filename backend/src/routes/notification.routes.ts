@@ -1,0 +1,1 @@
+import { Router } from 'express'; import { authenticate } from '../middlewares/auth.middleware'; import { notificationController as c } from '../controllers/notification.controller'; const router=Router(); router.use(authenticate); router.get('/',c.list); router.patch('/:id',c.update); router.delete('/:id',c.remove); export default router;

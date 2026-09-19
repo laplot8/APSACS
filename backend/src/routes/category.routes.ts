@@ -1,0 +1,2 @@
+import { Router } from 'express'; import { contentController as c } from '../controllers/content.controller'; import { authenticate } from '../middlewares/auth.middleware'; import { isAdmin } from '../middlewares/role.middleware';
+const router=Router(); router.get('/',c.listCategories); router.get('/admin/all',authenticate,isAdmin,c.listAllCategories); router.post('/',authenticate,isAdmin,c.createCategory); router.put('/:id',authenticate,isAdmin,c.updateCategory); router.delete('/:id',authenticate,isAdmin,c.deleteCategory); export default router;

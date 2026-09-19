@@ -1,0 +1,188 @@
+/* src/index.css - COMPLETE WITH DARK MODE */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 20%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 20%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 20%;
+    
+    /* Dynamic colors - JavaScript set karega */
+    --primary: 142 50% 36%;        /* Default Green */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 45 100% 55%;      /* Default Gold */
+    --secondary-foreground: 0 0% 15%;
+    --ring: 142 76% 36%;            /* Default Green */
+
+    --muted: 210 20% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 45 100% 55%;
+    --accent-foreground: 0 0% 15%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --radius: 0.5rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 142 76% 36%;
+  }
+
+  /* ✅ DARK MODE - APPLIED WHEN .dark CLASS IS PRESENT */
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    
+    /* Primary colors remain same - admin se change ho sakte hain */
+    --primary: 142 50% 36%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 45 100% 55%;
+    --secondary-foreground: 0 0% 15%;
+    
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    
+    --sidebar-background: 222.2 84% 4.9%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 142 50% 36%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 217.2 32.6% 17.5%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217.2 32.6% 17.5%;
+    --sidebar-ring: 142 76% 36%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+}
+
+/* ✅ DARK MODE SPECIFIC OVERRIDES */
+.dark .bg-white {
+  background-color: hsl(222.2 84% 8%);
+}
+
+.dark .bg-gray-50 {
+  background-color: hsl(222.2 84% 6%);
+}
+
+.dark .border-gray-200 {
+  border-color: hsl(217.2 32.6% 17.5%);
+}
+
+.dark .text-gray-500 {
+  color: hsl(215 20.2% 65.1%);
+}
+
+.dark .text-gray-600 {
+  color: hsl(215 20.2% 75.1%);
+}
+
+.dark .shadow-lg {
+  --tw-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+
+@keyframes ticker {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+.animate-ticker {
+  animation: ticker 25s linear infinite;
+  display: inline-flex;
+}
+
+@media (hover: hover) {
+  .animate-ticker:hover {
+    animation-play-state: paused;
+  }
+}
+
+/* Production polish: consistent typography, focus, sizing and motion accessibility. */
+html { scroll-behavior: smooth; text-rendering: optimizeLegibility; }
+body { min-width: 320px; -webkit-font-smoothing: antialiased; }
+.container { width: 100%; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
+img { max-width: 100%; height: auto; }
+button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
+button, [role="button"], a { touch-action: manipulation; }
+:focus-visible { outline: 2px solid hsl(var(--ring) / .7); outline-offset: 2px; }
+::selection { background: hsl(var(--secondary) / .45); color: hsl(var(--foreground)); }
+main { isolation: isolate; }
+
+/* Custom accessible table horizontal scroll wrapper */
+.table-responsive-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 0.5rem;
+}
+
+.table-responsive-wrapper::-webkit-scrollbar {
+  height: 6px;
+}
+
+.table-responsive-wrapper::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+  border-radius: 3px;
+}
+
+.table-responsive-wrapper::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 3px;
+}
+
+.table-responsive-wrapper::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+@media (max-width: 640px) {
+  h1 { line-height: 1.15; }
+  h2 { line-height: 1.25; }
+  table { font-size: .875rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}

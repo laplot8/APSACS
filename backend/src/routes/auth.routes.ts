@@ -1,0 +1,16 @@
+import { Router } from 'express';
+import { authController } from '../controllers/auth.controller';
+import { authenticate } from '../middlewares/auth.middleware';
+import { validate } from '../middlewares/validation.middleware';
+import { loginSchema,registerSchema,forgotPasswordSchema,verifySecuritySchema,resetPasswordSchema,refreshTokenSchema,logoutSchema,googleSchema } from '../validators/auth.validator';
+const router=Router();
+router.post('/register',validate(registerSchema),authController.register);
+router.post('/login',validate(loginSchema),authController.login);
+router.post('/google',validate(googleSchema),authController.google);
+router.post('/refresh-token',validate(refreshTokenSchema),authController.refreshToken);
+router.post('/logout',validate(logoutSchema),authController.logout);
+router.post('/logout-all',authenticate,authController.logoutAll);
+router.post('/forgot-password',validate(forgotPasswordSchema),authController.forgotPassword);
+router.post('/verify-security',validate(verifySecuritySchema),authController.verifySecurity);
+router.post('/reset-password',validate(resetPasswordSchema),authController.resetPassword);
+export default router;
