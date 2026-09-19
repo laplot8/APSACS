@@ -14,7 +14,8 @@
     "seed": "ts-node prisma/seed.ts",
     "typecheck": "tsc --noEmit",
     "test": "node scripts/production-check.mjs",
-    "smoke": "node scripts/production-check.mjs"
+    "smoke": "node scripts/production-check.mjs",
+    "render-build": "npm install --include=dev && npx prisma generate && npm run build"
   },
   "dependencies": {
     "@prisma/client": "^5.8.0",
