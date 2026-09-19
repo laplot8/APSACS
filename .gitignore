@@ -46,10 +46,14 @@ coverage/
 # Environment files and credentials (CRITICAL)
 .env
 .env.*
-!.env.example
+*.env
+*production.env
 *.local
 backend/.env
 backend/.env.*
+backend/*.env
+backend/*production.env
+!.env.example
 !backend/.env.example
 
 # OS and Editor files
