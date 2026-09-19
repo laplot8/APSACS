@@ -1,7 +1,9 @@
+export const PRODUCTION_ORIGIN = 'https://apsacsgak.vercel.app';
+
 export const SCHOOL = {
   name: 'APS&C Garrison Academy Kharian',
   shortName: 'APS Kharian',
-  alternateNames: ['APS&C Kharian', 'APSACS Kharian', 'Garrison Academy Kharian'],
+  alternateNames: ['APS&C Kharian', 'APSACS Kharian', 'Garrison Academy Kharian', 'APS&C Garrison Academy Kharian Cantt'],
   phone: '+92 53 9240263',
   phoneHref: 'tel:+92539240263',
   email: 'info@aps.edu.pk',
@@ -14,48 +16,114 @@ export const SCHOOL = {
 } as const;
 
 export const DEFAULT_DESCRIPTION =
-  'Official information for APS&C Garrison Academy Kharian, including academics, admissions, news, faculty, gallery and contact details.';
+  'Official website for APS&C Garrison Academy Kharian (GAK). Explore academic programs, admissions criteria, campus news, faculty directory, gallery, and contact information.';
 
-export const PUBLIC_ROUTES: Record<string, { title: string; description: string }> = {
+export interface RouteSeoConfig {
+  title: string;
+  description: string;
+  breadcrumbs?: Array<{ name: string; item: string }>;
+  schemaType?: string;
+}
+
+export const PUBLIC_ROUTES: Record<string, RouteSeoConfig> = {
   '/': {
-    title: 'APS&C Garrison Academy Kharian',
-    description: 'Explore APS&C Garrison Academy Kharian, academics, admissions, campus updates, faculty information and contact details.',
+    title: 'APS&C Garrison Academy Kharian | Official Website',
+    description: 'Welcome to APS&C Garrison Academy Kharian (GAK). Discover our academic programs, admissions process, campus news, faculty, and student achievements under the APSACS system.',
+    schemaType: 'EducationalOrganization',
   },
   '/about': {
     title: 'About APS Kharian | Garrison Academy Kharian',
-    description: 'Learn about APS&C Garrison Academy Kharian, its educational approach, values and institutional community.',
+    description: 'Learn about the history, educational philosophy, leadership, campus facilities, and academic excellence of APS&C Garrison Academy Kharian.',
+    breadcrumbs: [
+      { name: 'Home', item: '/' },
+      { name: 'About Us', item: '/about' },
+    ],
+    schemaType: 'EducationalOrganization',
   },
   '/admissions': {
-    title: 'Admissions | APS Kharian',
-    description: 'View admissions information, requirements and contact guidance for APS&C Garrison Academy Kharian.',
+    title: 'Admissions 2025-2026 | APS&C Garrison Academy Kharian',
+    description: 'Find admission guidelines, eligibility criteria, application process, required documents, and fee details for APS&C Garrison Academy Kharian.',
+    breadcrumbs: [
+      { name: 'Home', item: '/' },
+      { name: 'Admissions', item: '/admissions' },
+    ],
+    schemaType: 'WebPage',
   },
   '/news': {
-    title: 'News & Events | APS Kharian',
-    description: 'Read school news, announcements and event updates from APS&C Garrison Academy Kharian.',
+    title: 'News & Events | APS&C Garrison Academy Kharian',
+    description: 'Stay updated with the latest school news, upcoming academic events, sports galas, and parent-teacher meeting announcements at APS Kharian.',
+    breadcrumbs: [
+      { name: 'Home', item: '/' },
+      { name: 'News & Events', item: '/news' },
+    ],
+    schemaType: 'CollectionPage',
   },
   '/teachers': {
-    title: 'Faculty & Teachers | APS Kharian',
-    description: 'Explore available faculty and teacher information for APS&C Garrison Academy Kharian.',
+    title: 'Faculty & Staff | APS&C Garrison Academy Kharian',
+    description: 'Meet the dedicated teaching staff, department heads, and educational leadership team at APS&C Garrison Academy Kharian.',
+    breadcrumbs: [
+      { name: 'Home', item: '/' },
+      { name: 'Faculty & Teachers', item: '/teachers' },
+    ],
+    schemaType: 'WebPage',
   },
   '/gallery': {
-    title: 'School Gallery | APS Kharian',
-    description: 'Browse campus activities, events and school life from APS&C Garrison Academy Kharian.',
+    title: 'School Photo & Video Gallery | APS Kharian',
+    description: 'Browse photos and media highlighting campus life, sports events, science exhibitions, and co-curricular activities at APS&C Garrison Academy Kharian.',
+    breadcrumbs: [
+      { name: 'Home', item: '/' },
+      { name: 'Gallery', item: '/gallery' },
+    ],
+    schemaType: 'ImageGallery',
   },
   '/contact': {
-    title: 'Contact APS Kharian | Phone & Location',
-    description: 'Contact APS&C Garrison Academy Kharian for school, admissions and general enquiries.',
+    title: 'Contact APS Kharian | Phone, Email & Location',
+    description: 'Contact APS&C Garrison Academy Kharian. Phone: +92 53 9240263. Address: Quaid-e-Azam Avenue, Kharian Cantt, Gujrat, Punjab 50070, Pakistan.',
+    breadcrumbs: [
+      { name: 'Home', item: '/' },
+      { name: 'Contact Us', item: '/contact' },
+    ],
+    schemaType: 'ContactPage',
   },
   '/portal': {
     title: 'Community Portal | APS Kharian',
-    description: 'Access the APS Kharian community portal and available school community features.',
+    description: 'Access the public community portal for APS&C Garrison Academy Kharian for student announcements, resources, and institutional updates.',
+    breadcrumbs: [
+      { name: 'Home', item: '/' },
+      { name: 'Portal', item: '/portal' },
+    ],
+    schemaType: 'WebPage',
   },
 };
 
 export const PRIVATE_ROUTES = ['/auth', '/signin', '/signup', '/forgot-password', '/dashboard'];
 
+export const AUTH_ROUTE_CONFIGS: Record<string, { title: string; description: string }> = {
+  '/auth': {
+    title: 'Sign In & Portal Access | APS Kharian',
+    description: 'Authentication portal for students, faculty, and staff of APS&C Garrison Academy Kharian.',
+  },
+  '/signin': {
+    title: 'Sign In | APS Kharian Portal',
+    description: 'Sign in to access your APS&C Garrison Academy Kharian account.',
+  },
+  '/signup': {
+    title: 'Sign Up | APS Kharian Portal',
+    description: 'Create an account for the APS&C Garrison Academy Kharian portal.',
+  },
+  '/forgot-password': {
+    title: 'Forgot Password | APS Kharian Portal',
+    description: 'Reset your password for the APS&C Garrison Academy Kharian account.',
+  },
+  '/dashboard': {
+    title: 'User Dashboard | APS Kharian Portal',
+    description: 'Private dashboard for authorized users of APS&C Garrison Academy Kharian.',
+  },
+};
+
 export function siteOrigin(): string {
-  const configured = import.meta.env.VITE_SITE_URL?.trim();
+  const configured = typeof import.meta !== 'undefined' && import.meta.env?.VITE_SITE_URL?.trim();
   if (configured) return configured.replace(/\/$/, '');
-  if (typeof window !== 'undefined') return window.location.origin.replace(/\/$/, '');
-  return '';
+  if (typeof window !== 'undefined' && window.location.origin) return window.location.origin.replace(/\/$/, '');
+  return PRODUCTION_ORIGIN;
 }

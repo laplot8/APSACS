@@ -5,6 +5,7 @@ import {
   Edit, LogOut, GraduationCap, Home
 } from 'lucide-react';
 import { DashboardNotification } from './types/dashboard.types';
+import apsacsLogo from '@/assets/apsacs-logo.jpg';
 
 interface DashboardHeaderProps {
   currentUser: {
@@ -12,6 +13,7 @@ interface DashboardHeaderProps {
     profilePicture?: string;
     role?: string;
   };
+  logo?: string;
   isAdmin: boolean;
   onRefreshAll: () => void;
   isRefreshingAll: boolean;
@@ -27,6 +29,7 @@ interface DashboardHeaderProps {
 
 export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
   currentUser,
+  logo,
   isAdmin,
   onRefreshAll,
   isRefreshingAll,
@@ -39,6 +42,8 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
   onLogout,
   onGoHome
 }) => {
+  const displayLogo = logo || apsacsLogo;
+
   return (
     <header className="bg-gradient-to-r from-primary via-primary/95 to-primary text-white shadow-lg sticky top-0 z-40 backdrop-blur-sm">
       <div className="container mx-auto px-4 py-3">
@@ -54,31 +59,32 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
                 <Home className="h-5 w-5" />
               </button>
             )}
-            <div className="relative">
-              {currentUser.profilePicture ? (
-                <img
-                  src={currentUser.profilePicture}
-                  alt={currentUser.name}
-                  className="w-9 h-9 md:w-10 md:h-10 rounded-full border-2 border-white/80 object-cover shadow-sm"
-                />
-              ) : (
-                <div className="w-9 h-9 md:w-10 md:h-10 rounded-full bg-white/20 flex items-center justify-center border-2 border-white/80 text-white shadow-sm">
-                  <GraduationCap className="h-5 w-5" />
-                </div>
-              )}
+            <div className="relative flex-shrink-0">
+              <img
+                src={displayLogo}
+                alt="GAK Community Logo"
+                className="w-9 h-9 md:w-10 md:h-10 rounded-full border-2 border-white/80 object-cover shadow-sm bg-white p-0.5"
+              />
             </div>
             <div className="min-w-0">
-              <h1 className="text-lg md:text-xl font-bold truncate text-white">
+              <h1 className="text-lg md:text-xl font-bold truncate text-white leading-tight">
                 GAK Community
               </h1>
-              <p className="text-xs md:text-sm opacity-90 truncate flex items-center gap-1">
+              <div className="text-xs md:text-sm opacity-90 truncate flex items-center gap-1.5 mt-0.5">
+                {currentUser.profilePicture && (
+                  <img
+                    src={currentUser.profilePicture}
+                    alt={currentUser.name}
+                    className="w-4 h-4 rounded-full object-cover border border-white/60"
+                  />
+                )}
                 <span className="truncate">Welcome, {currentUser.name}</span>
                 {isAdmin && (
                   <span className="inline-flex items-center gap-1 bg-red-500 text-white px-2 py-0.5 rounded-full text-[10px] font-semibold flex-shrink-0">
                     <Shield className="h-2.5 w-2.5" /> ADMIN
                   </span>
                 )}
-              </p>
+              </div>
             </div>
           </div>
 

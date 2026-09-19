@@ -407,10 +407,10 @@ const Header = () => {
             />
           </div>
           <div className="min-w-0">
-            <h1 className="text-sm sm:text-base md:text-lg font-bold text-primary leading-tight tracking-tight line-clamp-2 animate-site-name">
+            <span className="block text-sm sm:text-base md:text-lg font-bold text-primary leading-tight tracking-tight line-clamp-2 animate-site-name">
               <span className="sm:hidden">APS&C GAK</span>
               <span className="hidden sm:inline">APS&C Garrison Academy Kharian</span>
-            </h1>
+            </span>
             <p className="text-[11px] md:text-xs text-muted-foreground hidden sm:block truncate max-w-xs md:max-w-sm lg:max-w-md animate-description">
               {siteDescription ? siteDescription.replace(/\s*Cantt Campus/gi, '') : "Quality Education for Tomorrow's Leaders"}
             </p>
@@ -489,9 +489,6 @@ const Header = () => {
 
         {/* Mobile toggle */}
         <div className="flex items-center gap-2 xl:hidden">
-          {/* MOBILE SEARCH BUTTON */}
-          <SearchBar />
-          
           {/* MOBILE THEME BUTTON - SIRF ISME BHI ANIMATION HAI */}
           <button
             onClick={cycleTheme}
@@ -546,6 +543,11 @@ const Header = () => {
         mobileOpen ? 'max-h-[calc(100dvh-4.5rem)] overflow-y-auto opacity-100' : 'max-h-0 opacity-0 pointer-events-none'
       }`}>
         <nav className="divide-y divide-border/60 pb-3">
+          {/* MOBILE SEARCH BAR IN MENU */}
+          <div className="p-3 bg-muted/30">
+            <SearchBar variant="full" onSelect={() => setMobileOpen(false)} />
+          </div>
+
           <div className="py-2 px-3 space-y-1">
             {navItems.map((item) => (
               <Link

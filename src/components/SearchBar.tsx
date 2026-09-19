@@ -15,7 +15,13 @@ interface SearchResult {
   page?: string;
 }
 
-export const SearchBar = () => {
+export interface SearchBarProps {
+  variant?: 'icon' | 'full';
+  className?: string;
+  onSelect?: () => void;
+}
+
+export const SearchBar = ({ variant = 'icon', className = '', onSelect }: SearchBarProps = {}) => {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<SearchResult[]>([]);
@@ -398,16 +404,30 @@ export const SearchBar = () => {
   return (
     <>
       {/* Search Button */}
-      <button
-        onClick={() => setIsOpen(true)}
-        className="p-2 rounded-full hover:bg-primary/10 transition-all transform hover:scale-110 active:scale-95 relative group"
-        title="Search (Ctrl+K)"
-      >
-        <Search className="h-5 w-5" />
-        <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-xs bg-gray-900 text-white px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
-          Ctrl+K
-        </span>
-      </button>
+      {variant === 'full' ? (
+        <button
+          onClick={() => {
+            setIsOpen(true);
+            if (onSelect) onSelect();
+          }}
+          className={`w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-muted/70 hover:bg-muted text-muted-foreground text-sm font-medium transition-colors border border-border/60 text-left shadow-sm ${className}`}
+        >
+          <Search className="h-4 w-4 shrink-0 text-primary" />
+          <span className="flex-1 truncate">Search website...</span>
+          <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] bg-background rounded border border-border text-muted-foreground">Ctrl+K</kbd>
+        </button>
+      ) : (
+        <button
+          onClick={() => setIsOpen(true)}
+          className={`p-2 rounded-full hover:bg-primary/10 transition-all transform hover:scale-110 active:scale-95 relative group ${className}`}
+          title="Search (Ctrl+K)"
+        >
+          <Search className="h-5 w-5" />
+          <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-xs bg-gray-900 text-white px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+            Ctrl+K
+          </span>
+        </button>
+      )}
 
       {/* Search Modal */}
       {isOpen && (

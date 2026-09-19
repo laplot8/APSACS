@@ -273,11 +273,38 @@ const Footer = () => {
             </li>
             <li>
               <Link 
+                to="/teachers" 
+                onClick={scrollToTop}
+                className="animate-link"
+              >
+                Faculty & Teachers
+              </Link>
+            </li>
+            <li>
+              <Link 
                 to="/news" 
                 onClick={scrollToTop}
                 className="animate-link"
               >
                 News & Events
+              </Link>
+            </li>
+            <li>
+              <Link 
+                to="/gallery" 
+                onClick={scrollToTop}
+                className="animate-link"
+              >
+                School Gallery
+              </Link>
+            </li>
+            <li>
+              <Link 
+                to="/portal" 
+                onClick={scrollToTop}
+                className="animate-link"
+              >
+                Community Portal
               </Link>
             </li>
             <li>
