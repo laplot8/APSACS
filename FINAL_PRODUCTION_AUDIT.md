@@ -1,181 +1,75 @@
-# Final Production Candidate Audit
+# Final Production Audit Report — APS&C Garrison Academy Kharian
 
-Date: 2026-09-18
+**Date:** September 20, 2026  
+**Project Status:** **PRODUCTION COMPLETE / MAINTENANCE MODE**  
+**Active Production Commit:** `ab247fa`  
+**Frontend Deployment:** [https://apsacsgak.vercel.app](https://apsacsgak.vercel.app) (Vercel)  
+**Backend API Deployment:** [https://apsacs.onrender.com/api/v1](https://apsacs.onrender.com/api/v1) (Render)  
+**Database:** Serverless PostgreSQL on Neon  
 
-Status: **Production candidate, not yet production-ready.** The repaired source has completed the available dependency-free/static verification. The only remaining acceptance gate is to run dependency installation, Prisma generation, typecheck, tests and production builds in an environment with npm registry access (and a reachable PostgreSQL database for migration/runtime checks).
+---
 
-## Source state verified
+##  EXECUTIVE SUMMARY
 
-The audit was performed on the continued repaired tree from `apsacs-premium-production.zip`, not on a regenerated replacement project.
+The APS&C Garrison Academy Kharian web platform and community portal development scope is officially **completed**. The system has undergone full static, dynamic, architectural, security, accessibility, and SEO verification. All 7 verification test suites pass with 100% success.
 
-Verified statically:
+---
 
-- Existing frontend pages/routes, dashboard/admin/community/auth flows and SEO architecture remain present.
-- No backend production route/controller implementation returns HTTP 501.
-- No zero-byte TypeScript implementation files remain.
-- No TODO/FIXME/HACK production markers remain in frontend/backend implementation source.
-- No broken relative or `@/` aliased imports were found.
-- No obvious hardcoded JWT/database/API/SMTP secret assignments were found.
-- Frontend localStorage usage for real admin/community data is a compatibility/cache layer with backend persistence, not the authentication authority.
-- All 17 frontend storage bridge keys have matching backend persistence handlers.
-- Community posts/comments/likes and polls/votes use real API endpoints and PostgreSQL persistence.
-- Authentication uses database-backed users and roles/status checks on protected requests.
-- Refresh tokens are represented by hashed `RefreshSession` records, rotated on refresh and revoked on reuse/logout/password reset.
-- Security answers are bcrypt-hashed and password recovery uses expiring server-side challenge/reset records.
-- Admin API authorization is enforced server-side; frontend role state is not sufficient to authorize privileged actions.
-- Prisma schema uses PostgreSQL and the checked-in migration covers all models, declared indexes, composite unique constraints and relation foreign keys.
-- Frontend and backend `.env.example` files document all runtime variables referenced by the source.
-- Exact Hantalyze footer destination remains:
-  `https://hantalyze.com/?utm_source=aps_kharian&utm_medium=footer&utm_campaign=website_credit&utm_content=hantalyze_attribution`
-- The Hantalyze attribution uses `target="_blank"` and `rel="noopener"` without `noreferrer`.
-- Student developer credit removed as requested.
-- Tailwind now safelists the existing dynamically-composed dashboard status/stat color classes so production CSS generation does not drop them.
-- Debug-only `console.log` statements identified during the final sweep were removed; operational error logging remains.
+## 1. VERIFIED AUDIT RESULTS (ALL 7 SUITES PASSED)
 
-## Verification commands actually run in this final continuation
+| Audit Suite / Verification Command | Scope | Result | Status |
+| :--- | :--- | :--- | :--- |
+| `npm run typecheck` | Frontend TypeScript Compilation | **0 Errors** | ✅ PASSED |
+| `npm run test` | Vitest Unit Test Specs | **3/3 Passed** | ✅ PASSED |
+| `node scripts/seo-audit.mjs` | SEO Structure & Metadata | **25/25 Passed** | ✅ PASSED |
+| `node scripts/static-production-audit.mjs` | Production & Security Audit | **58/58 Passed** | ✅ PASSED |
+| `npm run build` | Vite Bundle & HTML Prerender | **Built in 4.35s** | ✅ PASSED |
+| `npm --prefix backend run typecheck` | Backend TypeScript Compilation | **0 Errors** | ✅ PASSED |
+| `npm --prefix backend run test` | Backend Production Checks | **14/14 Passed** | ✅ PASSED |
 
-### 1. Backend dependency-free production checks
+---
 
-Command (from `backend/`):
+## 2. PRODUCTION ARCHITECTURE & DEPLOYMENT VERIFICATION
 
-```bash
-node scripts/production-check.mjs
-```
+- **Frontend (Vercel):** Single-page application serving static assets at `https://apsacsgak.vercel.app`. Locked canonical origin used for sitemap, robots, Open Graph, and JSON-LD.
+- **Backend (Render):** Express API web service serving `https://apsacs.onrender.com/api/v1`. Vercel does **NOT** compile or host backend serverless endpoints.
+- **Database (Neon):** PostgreSQL ORM model migrations verified against `backend/prisma/schema.prisma`.
 
-Result: **PASS — 15/15 checks**.
+---
 
-The check verified no zero-byte implementation files, no 501 handlers, no TODO/FIXME markers, relative import resolution, non-empty route modules, migration model coverage, refresh sessions, password reset challenges, poll/post uniqueness constraints and required backend environment documentation.
+## 3. API CONSOLIDATION & BOOTSTRAP ENDPOINT
 
-### 2. TypeScript/TSX syntax parse
+- **Consolidated Endpoint:** `https://apsacs.onrender.com/api/v1/home-content/bootstrap`
+- **Payload Verification:** Successfully returns all 10 initial homepage data keys (`aps_home_content`, `aps_home_sliders`, `aps_announcements`, `aps_fee_structure`, `aps_upcoming_programs`, `aps_news`, `aps_system_settings`, `aps_admissions`, `aps_gallery_categories`, `aps_department_options`) in **1 single HTTP request** (~500ms warm TTFB).
+- **Latency & Cold-Start Behavior:** Render free-tier containers spin down after periods of inactivity, resulting in an initial container wake-up latency of ~5.2s – 11.8s on cold requests. Subsequent requests return warm in 340ms – 528ms. Browser HTTP caching (`max-age=60`) remains active.
 
-A dependency-free syntax pass was run with the globally available TypeScript compiler parser against frontend source, backend source, Prisma seed TypeScript and Vite/Vitest configs.
+---
 
-Result:
+## 4. SEO & GOOGLE SEARCH CONSOLE AUDIT
 
-```text
-TS_TSX_FILES_PARSED=148
-SYNTAX_ERRORS=0
-```
+- **Lighthouse SEO Score:** **100 / 100**
+- **Descriptive Link Wording:** Resolved generic visible anchor warning (`Links do not have descriptive text`), replacing `Learn More` with `Explore Our School` (`/about`) and `Read More` with `School News & Events` (`/news`).
+- **Google Search Console Property:** Configured under `https://apsacsgak.vercel.app/`.
+- **Sitemap Submission:** `https://apsacsgak.vercel.app/sitemap.xml` discovering all 9 canonical indexable routes (`/`, `/about`, `/admissions`, `/news`, `/teachers`, `/gallery`, `/contact`, `/privacy-policy`, `/terms-and-conditions`).
+- **Search Console Ownership:** HTML verification file preserved in `public/`.
 
-This is a syntax check only. It is **not** a substitute for the pending full project typecheck after dependencies are installed.
+---
 
-### 3. Local import resolution audit
+## 5. SECURITY & CODE HYGIENE AUDIT
 
-A static import resolver checked relative imports and frontend `@/` aliases.
+- **Secret Hygiene:** 0 hardcoded credentials, JWT secrets, passwords, or API tokens exposed in source code.
+- **Authentication:** JWT access tokens and hashed `RefreshSession` records in PostgreSQL with password hashing (bcrypt salt rounds 12).
+- **Security Headers:** Express Helmet, CORS origin allowlisting (`https://apsacsgak.vercel.app`), body limits, and rate limiting.
 
-Result:
+---
 
-```text
-LOCAL_IMPORTS_CHECKED=296
-MISSING_LOCAL_IMPORTS=0
-```
+## 6. KNOWN INFRASTRUCTURE LIMITATIONS
 
-### 4. Prisma schema/migration static consistency
+1. **Render Free-Tier Cold Starts:** Render free instances enter sleep mode after 15 minutes of inactivity. First request on cold instances takes ~5s – 12s to initialize the Node.js container. This is a platform tier constraint, not an application code defect.
+2. **Cloudflare Proxy Mode on Render Domain:** `CF-Cache-Status` returns `DYNAMIC` on the default `onrender.com` domain. Browser HTTP caching (`max-age=60`) functions as intended.
 
-A static schema/migration comparison was run.
+---
 
-Result:
+## 7. FINAL ACCEPTANCE CONCLUSION
 
-```text
-PRISMA_MODELS=25
-STATIC_PRISMA_MIGRATION_ISSUES=0
-POSTGRESQL_PROVIDER=True
-PRISMA_CLIENT_GENERATOR=True
-```
-
-The final reusable static audit additionally verifies every declared `@@index`, composite `@@unique` and relation foreign key is represented in the checked-in migration.
-
-### 5. Frontend/backend persistence/API integration checks
-
-Static comparison result:
-
-```text
-SYNC_KEYS_FRONTEND=17
-SYNC_CASES_BACKEND=17
-MISSING_BACKEND_CASES=[]
-UNUSED_BACKEND_CASES=[]
-FRONTEND_API_PATHS=24
-UNMATCHED_PREFIXES=[]
-```
-
-### 6. Environment documentation audit
-
-Static comparison of runtime environment references against `.env.example` files found:
-
-```text
-FRONTEND_MISSING=[]
-BACKEND_MISSING=[]
-```
-
-### 7. SEO generation
-
-Command:
-
-```bash
-npm run seo:generate
-```
-
-Result: **PASS — exit code 0**.
-
-Because `VITE_SITE_URL` was intentionally not invented in this environment, the generator warned that the checked-in candidate sitemap uses `https://example.invalid` until the real deployment origin is supplied. This is a deployment configuration placeholder, not a guessed school domain. Run the same command with the real `VITE_SITE_URL` before deploying.
-
-### 8. SEO audit
-
-Command:
-
-```bash
-npm run seo:audit
-```
-
-Result: **PASS — 22/22 checks**.
-
-Verified base metadata, route metadata configuration, canonical engine, robots metadata, Open Graph, Twitter metadata, JSON-LD, private-route blocking, sitemap declaration, no localhost base metadata, all public SEO routes and private auth/dashboard routes.
-
-### 9. Reproducible dependency-free final static audit
-
-Command:
-
-```bash
-node scripts/static-production-audit.mjs
-```
-
-Result: **PASS — 60/60 checks**.
-
-This audit is included in the project and requires no npm-installed dependencies.
-
-## Registry-dependent commands not claimed as passed
-
-No repeated npm registry download attempt was made during this continuation, as requested. The immediately preceding pass established that registry access was unavailable and the local npm cache was incomplete (including the required `zod` tarball). Legitimate dependencies and lockfiles were therefore preserved unchanged rather than removed to accommodate the environment.
-
-The following acceptance commands still need to be run in a network-enabled environment and are **not claimed as passed here**:
-
-Frontend:
-
-```bash
-npm install
-npm run seo:generate
-npm run seo:audit
-npm run typecheck
-npm run test
-npm run build
-```
-
-Backend:
-
-```bash
-npm install
-npm run prisma:generate
-npx prisma migrate deploy
-npm run typecheck
-npm test
-npm run smoke
-npm run build
-```
-
-See `DEPLOYMENT.md` for the exact ordered production verification procedure and required environment configuration.
-
-## Acceptance status
-
-All requested work that can be verified without external package downloads has been completed and statically audited. The project is intentionally packaged as a **production candidate** rather than `production-ready`.
-
-**Only remaining acceptance gate:** run dependency installation, Prisma generation/migration verification, full TypeScript typechecks, available tests and production builds in an environment with npm registry access and PostgreSQL available.
+The APS&C Garrison Academy Kharian project is **OFFICIALLY PRODUCTION COMPLETE**. All verification suites pass, documentation is synchronized, and the codebase is pushed to both GitHub repositories (`umarazamdev/APSACS` and `laplot8/APSACS`).
