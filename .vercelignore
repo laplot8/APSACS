@@ -1,0 +1,3 @@
+# Exclude Render backend from Vercel deployment and build scanning
+backend/
+api/
