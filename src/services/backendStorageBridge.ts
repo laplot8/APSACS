@@ -16,21 +16,28 @@ const writeCache=(key:string,value:unknown)=>{
 };
 
 async function hydratePublicContent(){
-  const requests:[string,string][]=[
-    ['aps_home_content','/home-content'],['aps_home_sliders','/sliders'],['aps_announcements','/announcements'],['aps_fee_structure','/fee-structure'],['aps_upcoming_programs','/programs'],
-    ['aps_gallery','/gallery'],['aps_gallery_videos','/gallery/videos'],['aps_gallery_categories','/categories'],['aps_department_options','/departments'],['aps_news','/news'],
-    ['aps_admissions','/admissions'],['aps_system_settings','/settings'],['aps_teachers','/teachers?limit=200']
-  ];
-  await Promise.all(requests.map(async([key,path])=>{try{const value=await api<any>(path,{},false);if(value!=null)writeCache(key,value);}catch{/* preserve existing local cache when backend is unavailable */}}));
   if(authStorage.getAccess()){
     const adminContent:[string,string][]=[
       ['aps_home_sliders','/sliders/admin/all'],['aps_announcements','/announcements/admin/all'],['aps_fee_structure','/fee-structure/admin/all'],['aps_upcoming_programs','/programs/admin/all'],
       ['aps_gallery','/gallery/admin/all'],['aps_gallery_videos','/gallery/videos/admin/all'],['aps_gallery_categories','/categories/admin/all'],['aps_department_options','/departments/admin/all'],['aps_news','/news/admin/all'],['aps_teachers','/teachers/admin/all?limit=500']
     ];
-    await Promise.all(adminContent.map(async([key,path])=>{try{const value=await api<any>(path,{},false);if(value!=null)writeCache(key,value);}catch{/* user may not be an administrator */}}));
-    try{const users=await api<any[]>('/users?limit=500',{},false);writeCache('aps_all_users',users);}catch{/* non-admin users cannot hydrate admin-only users */}
-    try{const messages=await api<any[]>('/messages',{},false);writeCache('aps_contact_messages',messages);}catch{/* admin only */}
-    try{const notifications=await api<any[]>('/notifications',{},false);writeCache('aps_admin_notifications',notifications);}catch{/* authenticated users may have none */}
+    const commonContent:[string,string][]=[
+      ['aps_home_content','/home-content'],['aps_admissions','/admissions'],['aps_system_settings','/settings'],['aps_admission_form','/sync/aps_admission_form']
+    ];
+    await Promise.all([
+      ...adminContent.map(async([key,path])=>{try{const value=await api<any>(path,{},false);if(value!=null)writeCache(key,value);}catch{/* user may not be an administrator */}}),
+      ...commonContent.map(async([key,path])=>{try{const value=await api<any>(path,{},false);if(value!=null)writeCache(key,value);}catch{/* preserve local cache */}})
+    ]);
+    try{const users=await api<any[]>('/users?limit=500',{},false);if(users!=null)writeCache('aps_all_users',users);}catch{/* admin only */}
+    try{const messages=await api<any[]>('/messages',{},false);if(messages!=null)writeCache('aps_contact_messages',messages);}catch{/* admin only */}
+    try{const notifications=await api<any[]>('/notifications',{},false);if(notifications!=null)writeCache('aps_admin_notifications',notifications);}catch{/* authenticated users */}
+  } else {
+    const publicContent:[string,string][]=[
+      ['aps_home_content','/home-content'],['aps_home_sliders','/sliders'],['aps_announcements','/announcements'],['aps_fee_structure','/fee-structure'],['aps_upcoming_programs','/programs'],
+      ['aps_gallery','/gallery'],['aps_gallery_videos','/gallery/videos'],['aps_gallery_categories','/categories'],['aps_department_options','/departments'],['aps_news','/news'],
+      ['aps_admissions','/admissions'],['aps_system_settings','/settings'],['aps_teachers','/teachers?limit=200'],['aps_admission_form','/sync/aps_admission_form']
+    ];
+    await Promise.all(publicContent.map(async([key,path])=>{try{const value=await api<any>(path,{},false);if(value!=null)writeCache(key,value);}catch{/* preserve existing local cache */}}));
   }
 }
 

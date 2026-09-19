@@ -6,6 +6,7 @@ import { AdmissionSettings, AdmissionForm } from '../types/dashboard.types';
 import { MediaUploader } from '@/components/media/MediaUploader';
 import { FieldLabel, FieldError, focusFirstInvalidField } from '@/components/common/FormValidation';
 import { cn } from '@/lib/utils';
+import { openPdfPreview } from '@/lib/pdfUtils';
 
 interface ContentAdmissionsSectionProps {
   admissionSettings: AdmissionSettings;
@@ -267,7 +268,7 @@ export const ContentAdmissionsSection: React.FC<ContentAdmissionsSectionProps> =
               <Button
                 variant="outline"
                 size="sm"
-                onClick={() => window.open(admissionForm.formUrl, '_blank')}
+                onClick={() => openPdfPreview(admissionForm.formUrl, admissionForm.formName)}
                 className="text-xs"
               >
                 <Eye className="h-3.5 w-3.5 mr-1" /> Preview
@@ -294,12 +295,15 @@ export const ContentAdmissionsSection: React.FC<ContentAdmissionsSectionProps> =
             value={admissionForm.formUrl}
             onChange={(url) => {
               if (url) {
-                setAdmissionForm({
+                const updatedForm: AdmissionForm = {
                   formUrl: url,
                   formName: 'Admission Form 2025-26.pdf',
                   hasForm: true,
                   uploadedAt: new Date().toISOString(),
-                });
+                };
+                setAdmissionForm(updatedForm);
+                localStorage.setItem('aps_admission_form', JSON.stringify(updatedForm));
+                window.dispatchEvent(new StorageEvent('storage', { key: 'aps_admission_form', newValue: JSON.stringify(updatedForm), storageArea: localStorage, url: window.location.href }));
               }
             }}
             accept="document"

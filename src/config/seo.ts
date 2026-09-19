@@ -41,7 +41,7 @@ export const PUBLIC_ROUTES: Record<string, RouteSeoConfig> = {
     schemaType: 'EducationalOrganization',
   },
   '/admissions': {
-    title: 'Admissions 2025-2026 | APS&C Garrison Academy Kharian',
+    title: 'Admissions | APS&C Garrison Academy Kharian',
     description: 'Find admission guidelines, eligibility criteria, application process, required documents, and fee details for APS&C Garrison Academy Kharian.',
     breadcrumbs: [
       { name: 'Home', item: '/' },
@@ -85,18 +85,27 @@ export const PUBLIC_ROUTES: Record<string, RouteSeoConfig> = {
     ],
     schemaType: 'ContactPage',
   },
-  '/portal': {
-    title: 'Community Portal | APS Kharian',
-    description: 'Access the public community portal for APS&C Garrison Academy Kharian for student announcements, resources, and institutional updates.',
+  '/privacy-policy': {
+    title: 'Privacy Policy | APS&C Garrison Academy Kharian',
+    description: 'Read the official Privacy Policy of APS&C Garrison Academy Kharian regarding data protection, student records, and portal security.',
     breadcrumbs: [
       { name: 'Home', item: '/' },
-      { name: 'Portal', item: '/portal' },
+      { name: 'Privacy Policy', item: '/privacy-policy' },
+    ],
+    schemaType: 'WebPage',
+  },
+  '/terms-and-conditions': {
+    title: 'Terms and Conditions | APS&C Garrison Academy Kharian',
+    description: 'Review the terms of use and institutional policies governing the official website and portal of APS&C Garrison Academy Kharian.',
+    breadcrumbs: [
+      { name: 'Home', item: '/' },
+      { name: 'Terms and Conditions', item: '/terms-and-conditions' },
     ],
     schemaType: 'WebPage',
   },
 };
 
-export const PRIVATE_ROUTES = ['/auth', '/signin', '/signup', '/forgot-password', '/dashboard'];
+export const PRIVATE_ROUTES = ['/auth', '/signin', '/signup', '/forgot-password', '/dashboard', '/portal'];
 
 export const AUTH_ROUTE_CONFIGS: Record<string, { title: string; description: string }> = {
   '/auth': {
@@ -118,6 +127,10 @@ export const AUTH_ROUTE_CONFIGS: Record<string, { title: string; description: st
   '/dashboard': {
     title: 'User Dashboard | APS Kharian Portal',
     description: 'Private dashboard for authorized users of APS&C Garrison Academy Kharian.',
+  },
+  '/portal': {
+    title: 'Community Portal | APS Kharian',
+    description: 'Community portal overview for APS&C Garrison Academy Kharian.',
   },
 };
 

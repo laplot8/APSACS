@@ -3,17 +3,21 @@ import path from 'node:path';
 
 const raw = (process.env.SITE_URL || process.env.VITE_SITE_URL || '').trim();
 const origin = raw ? raw.replace(/\/$/, '') : 'https://apsacsgak.vercel.app';
-const publicRoutes = ['/', '/about', '/admissions', '/news', '/teachers', '/gallery', '/contact', '/portal'];
-const lastmod = '2026-09-19';
+const publicRoutes = [
+  '/',
+  '/about',
+  '/admissions',
+  '/news',
+  '/teachers',
+  '/gallery',
+  '/contact',
+  '/privacy-policy',
+  '/terms-and-conditions',
+];
 
-// 1. Generate Sitemap XML
+// 1. Generate Sitemap XML without lastmod to avoid artificial build date generation
 const urls = publicRoutes
-  .map(
-    (routePath) =>
-      `  <url><loc>${origin}${routePath === '/' ? '/' : routePath}</loc><lastmod>${lastmod}</lastmod><changefreq>${
-        routePath === '/news' ? 'weekly' : 'monthly'
-      }</changefreq></url>`
-  )
+  .map((routePath) => `  <url><loc>${origin}${routePath === '/' ? '/' : routePath}</loc></url>`)
   .join('\n');
 
 const sitemapContent = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
@@ -23,8 +27,8 @@ if (fs.existsSync('dist')) {
   fs.writeFileSync('dist/sitemap.xml', sitemapContent);
 }
 
-// 2. Generate Robots TXT
-const robotsContent = `User-agent: *\nAllow: /\nDisallow: /dashboard\n\nSitemap: ${origin}/sitemap.xml\n`;
+// 2. Generate Robots TXT allowing crawlers to reach pages for reading noindex meta directives
+const robotsContent = `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${origin}/sitemap.xml\n`;
 fs.writeFileSync('public/robots.txt', robotsContent);
 if (fs.existsSync('dist')) {
   fs.writeFileSync('dist/robots.txt', robotsContent);
@@ -66,7 +70,7 @@ if (fs.existsSync(templatePath)) {
       breadcrumbs: [{ name: 'Home', item: '/' }, { name: 'About Us', item: '/about' }],
     },
     '/admissions': {
-      title: 'Admissions 2025-2026 | APS&C Garrison Academy Kharian',
+      title: 'Admissions | APS&C Garrison Academy Kharian',
       description: 'Find admission guidelines, eligibility criteria, application process, required documents, and fee details for APS&C Garrison Academy Kharian.',
       indexable: true,
       schemaType: 'WebPage',
@@ -100,12 +104,24 @@ if (fs.existsSync(templatePath)) {
       schemaType: 'ContactPage',
       breadcrumbs: [{ name: 'Home', item: '/' }, { name: 'Contact Us', item: '/contact' }],
     },
-    '/portal': {
-      title: 'Community Portal | APS&C Garrison Academy Kharian',
-      description: 'Access the public community portal for APS&C Garrison Academy Kharian for student announcements, resources, and institutional updates.',
+    '/privacy-policy': {
+      title: 'Privacy Policy | APS&C Garrison Academy Kharian',
+      description: 'Read the official Privacy Policy of APS&C Garrison Academy Kharian regarding data protection, student records, and portal security.',
       indexable: true,
       schemaType: 'WebPage',
-      breadcrumbs: [{ name: 'Home', item: '/' }, { name: 'Portal', item: '/portal' }],
+      breadcrumbs: [{ name: 'Home', item: '/' }, { name: 'Privacy Policy', item: '/privacy-policy' }],
+    },
+    '/terms-and-conditions': {
+      title: 'Terms and Conditions | APS&C Garrison Academy Kharian',
+      description: 'Review the terms of use and institutional policies governing the official website and portal of APS&C Garrison Academy Kharian.',
+      indexable: true,
+      schemaType: 'WebPage',
+      breadcrumbs: [{ name: 'Home', item: '/' }, { name: 'Terms and Conditions', item: '/terms-and-conditions' }],
+    },
+    '/portal': {
+      title: 'Community Portal | APS Kharian',
+      description: 'Community portal overview for APS&C Garrison Academy Kharian.',
+      indexable: false,
     },
     '/auth': {
       title: 'Sign In & Portal Access | APS Kharian',
@@ -211,7 +227,6 @@ if (fs.existsSync(templatePath)) {
       .filter(Boolean)
       .join('\n    ');
 
-    // Replace existing head tags in template
     let prerendered = baseHtml
       .replace(/<title>.*?<\/title>/, '')
       .replace(/<meta name="description".*?\/>/, '')
@@ -224,24 +239,25 @@ if (fs.existsSync(templatePath)) {
     if (routePath === '/') {
       fs.writeFileSync(templatePath, prerendered);
     } else {
-      const targetDir = path.join(distPath, routePath.replace(/^\//, ''));
+      const cleanRoute = routePath.replace(/^\//, '');
+      const targetDir = path.join(distPath, cleanRoute);
       fs.mkdirSync(targetDir, { recursive: true });
       fs.writeFileSync(path.join(targetDir, 'index.html'), prerendered);
+      // Also generate {cleanRoute}.html so Vercel matches both /route and /route/
+      fs.writeFileSync(path.join(distPath, `${cleanRoute}.html`), prerendered);
     }
   }
 
   // 404 page in dist
   const notFoundTarget = path.join(distPath, '404.html');
-  if (!fs.existsSync(notFoundTarget)) {
-    const notFoundMeta = routeMetadata['/404'];
-    const notFoundTags = [
-      `<title>${notFoundMeta.title}</title>`,
-      `<meta name="description" content="${notFoundMeta.description}" />`,
-      `<meta name="robots" content="noindex, nofollow, noarchive" />`,
-    ].join('\n    ');
-    const prerendered404 = baseHtml.replace(/<title>.*?<\/title>/, '').replace(/<\/head>/, `    ${notFoundTags}\n  </head>`);
-    fs.writeFileSync(notFoundTarget, prerendered404);
-  }
+  const notFoundMeta = routeMetadata['/404'];
+  const notFoundTags = [
+    `<title>${notFoundMeta.title}</title>`,
+    `<meta name="description" content="${notFoundMeta.description}" />`,
+    `<meta name="robots" content="noindex, nofollow, noarchive" />`,
+  ].join('\n    ');
+  const prerendered404 = baseHtml.replace(/<title>.*?<\/title>/, '').replace(/<\/head>/, `    ${notFoundTags}\n  </head>`);
+  fs.writeFileSync(notFoundTarget, prerendered404);
 
   console.log('Build-time static HTML prerendering completed successfully.');
 }

@@ -2083,12 +2083,15 @@ const exportAllWebsiteData = () => {
   };
 
   // ========== SETTINGS FUNCTIONS ==========
-const handleSaveSettings = () => {
-  localStorage.setItem('aps_system_settings', JSON.stringify(systemSettings));
+const handleSaveSettings = (newSettings?: SystemSettings) => {
+  const toSave = newSettings || systemSettings;
+  setSystemSettings(toSave);
+  localStorage.setItem('aps_system_settings', JSON.stringify(toSave));
+  window.dispatchEvent(new StorageEvent('storage', { key: 'aps_system_settings', newValue: JSON.stringify(toSave), storageArea: localStorage, url: window.location.href }));
   setEditingSettings(false);
   
   try {
-    const { primaryColor, secondaryColor } = systemSettings;
+    const { primaryColor, secondaryColor } = toSave;
     const root = document.documentElement;
     
     if (primaryColor) {

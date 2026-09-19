@@ -316,6 +316,24 @@ const Footer = () => {
                 Contact Us
               </Link>
             </li>
+            <li>
+              <Link 
+                to="/privacy-policy" 
+                onClick={scrollToTop}
+                className="animate-link"
+              >
+                Privacy Policy
+              </Link>
+            </li>
+            <li>
+              <Link 
+                to="/terms-and-conditions" 
+                onClick={scrollToTop}
+                className="animate-link"
+              >
+                Terms & Conditions
+              </Link>
+            </li>
           </ul>
         </div>
 
@@ -352,6 +370,20 @@ const Footer = () => {
             © {new Date().getFullYear()} {contactInfo.siteName}. All rights reserved.
           </span>
           <div className="flex flex-wrap items-center justify-center gap-4">
+            <Link
+              to="/privacy-policy"
+              onClick={scrollToTop}
+              className="hover:text-secondary underline underline-offset-4 transition-colors"
+            >
+              Privacy Policy
+            </Link>
+            <Link
+              to="/terms-and-conditions"
+              onClick={scrollToTop}
+              className="hover:text-secondary underline underline-offset-4 transition-colors"
+            >
+              Terms & Conditions
+            </Link>
             <button
               type="button"
               onClick={() => window.dispatchEvent(new CustomEvent('aps:open-cookie-preferences'))}

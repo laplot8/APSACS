@@ -23,6 +23,8 @@ import Contact from "./pages/Contact";
 import Auth from "./pages/Auth";
 import ForgotPassword from "./pages/ForgotPassword";
 import Dashboard from "./pages/Dashboard";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsAndConditions from "./pages/TermsAndConditions";
 import NotFound from "./pages/NotFound";
 
 // Icons
@@ -330,6 +332,10 @@ function App() {
                     <Route path="/teachers" element={maintenance.enabled ? <MaintenancePage message={maintenance.message} /> : <Teachers />} />
                     <Route path="/gallery" element={maintenance.enabled ? <MaintenancePage message={maintenance.message} /> : <Gallery />} />
                     <Route path="/portal" element={maintenance.enabled ? <MaintenancePage message={maintenance.message} /> : <Portal />} />
+                    <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                    <Route path="/privacy" element={<Navigate to="/privacy-policy" replace />} />
+                    <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+                    <Route path="/terms" element={<Navigate to="/terms-and-conditions" replace />} />
                   </Route>
                   
                   {/* 404 */}

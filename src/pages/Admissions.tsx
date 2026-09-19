@@ -3,8 +3,9 @@ import { useState, useEffect } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { FileDown, Phone, Mail, Clock, Download } from "lucide-react";
+import { FileDown, Phone, Mail, Clock, Download, Eye } from "lucide-react";
 import { useDialog } from "@/contexts/DialogContext";
+import { openPdfPreview } from "@/lib/pdfUtils";
 
 // Default fee structure
 const defaultFees = [
@@ -352,15 +353,28 @@ const Admissions = () => {
             <p className="text-muted-foreground text-sm sm:text-base mb-6 max-w-md mx-auto">
               Download the admission form and submit it at the school office.
             </p>
-            <Button 
-              size="lg" 
-              className="bg-secondary text-secondary-foreground hover:bg-secondary/90 min-h-[46px] px-8 font-semibold shadow-md transition-all duration-200 hover:shadow-lg"
-              onClick={handleDownloadForm}
-              disabled={!admissionForm.hasForm && !admissionForm.formUrl}
-            >
-              <Download className="h-5 w-5 mr-2" /> 
-              {admissionForm.hasForm ? 'Download Form' : 'Form Coming Soon'}
-            </Button>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              {(admissionForm.hasForm || admissionForm.formUrl) && (
+                <Button 
+                  size="lg" 
+                  variant="outline"
+                  className="border-primary/40 text-primary hover:bg-primary/10 min-h-[46px] px-6 font-semibold shadow-xs transition-all duration-200"
+                  onClick={() => openPdfPreview(admissionForm.formUrl, admissionForm.formName)}
+                >
+                  <Eye className="h-5 w-5 mr-2" /> 
+                  Preview Form
+                </Button>
+              )}
+              <Button 
+                size="lg" 
+                className="bg-secondary text-secondary-foreground hover:bg-secondary/90 min-h-[46px] px-8 font-semibold shadow-md transition-all duration-200 hover:shadow-lg"
+                onClick={handleDownloadForm}
+                disabled={!admissionForm.hasForm && !admissionForm.formUrl}
+              >
+                <Download className="h-5 w-5 mr-2" /> 
+                {admissionForm.hasForm || admissionForm.formUrl ? 'Download Form' : 'Form Coming Soon'}
+              </Button>
+            </div>
             {!admissionForm.hasForm && !admissionForm.formUrl && (
               <p className="text-xs text-muted-foreground mt-3">
                 Form will be available soon. Please check back later.

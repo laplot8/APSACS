@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /dashboard
+Disallow: /api/
 
 Sitemap: https://apsacsgak.vercel.app/sitemap.xml

@@ -266,7 +266,25 @@ export const SearchBar = ({ variant = 'icon', className = '', onSelect }: Search
         }
       });
 
-      // 9. PORTAL PAGE
+      // 9. POLICIES & TERMS
+      const policyContent = [
+        { title: "Privacy Policy", desc: "Data protection, confidentiality, and cookie policies", url: "/privacy-policy", page: "Privacy" },
+        { title: "Terms & Conditions", desc: "Institutional rules, user portal code of conduct, and academic terms", url: "/terms-and-conditions", page: "Terms" }
+      ];
+      policyContent.forEach(item => {
+        if (item.title.toLowerCase().includes(searchTerm) || item.desc.toLowerCase().includes(searchTerm) || 'policy'.includes(searchTerm) || 'terms'.includes(searchTerm)) {
+          searchResults.push({
+            id: `policy-${item.page}`,
+            title: item.title,
+            description: item.desc,
+            type: 'portal',
+            url: item.url,
+            page: item.page
+          });
+        }
+      });
+
+      // 10. PORTAL PAGE
       if ('portal'.includes(searchTerm) || 'student portal'.includes(searchTerm)) {
         searchResults.push({
           id: 'portal-1',

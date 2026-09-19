@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils';
 interface ContentSettingsSectionProps {
   systemSettings: SystemSettings;
   setSystemSettings: React.Dispatch<React.SetStateAction<SystemSettings>>;
-  onSaveSettings: () => void;
+  onSaveSettings: (newSettings?: SystemSettings) => void;
   onResetSettings: () => void;
 }
 
@@ -22,12 +22,17 @@ export const ContentSettingsSection: React.FC<ContentSettingsSectionProps> = ({
   onSaveSettings,
   onResetSettings,
 }) => {
+  const [draftSettings, setDraftSettings] = useState<SystemSettings>(systemSettings);
   const [settingsErrors, setSettingsErrors] = useState<{
     siteName?: string;
     contactEmail?: string;
     contactPhone?: string;
     address?: string;
   }>({});
+
+  useEffect(() => {
+    setDraftSettings(systemSettings);
+  }, [systemSettings]);
 
   const handleSaveSettings = () => {
     const errors: {
@@ -37,17 +42,17 @@ export const ContentSettingsSection: React.FC<ContentSettingsSectionProps> = ({
       address?: string;
     } = {};
 
-    if (!systemSettings.siteName?.trim()) {
+    if (!draftSettings.siteName?.trim()) {
       errors.siteName = 'Institution / website name is required';
     }
-    const emailErr = validateEmail(systemSettings.contactEmail);
+    const emailErr = validateEmail(draftSettings.contactEmail);
     if (emailErr) {
       errors.contactEmail = emailErr;
     }
-    if (!systemSettings.contactPhone?.trim()) {
+    if (!draftSettings.contactPhone?.trim()) {
       errors.contactPhone = 'Official contact phone is required';
     }
-    if (!systemSettings.address?.trim()) {
+    if (!draftSettings.address?.trim()) {
       errors.address = 'Physical campus address is required';
     }
 
@@ -58,7 +63,8 @@ export const ContentSettingsSection: React.FC<ContentSettingsSectionProps> = ({
     }
 
     setSettingsErrors({});
-    onSaveSettings();
+    setSystemSettings(draftSettings);
+    onSaveSettings(draftSettings);
   };
 
   return (
@@ -93,9 +99,9 @@ export const ContentSettingsSection: React.FC<ContentSettingsSectionProps> = ({
               </FieldLabel>
               <Input
                 id="settings-sitename"
-                value={systemSettings.siteName}
+                value={draftSettings.siteName}
                 onChange={(e) => {
-                  setSystemSettings({ ...systemSettings, siteName: e.target.value });
+                  setDraftSettings({ ...draftSettings, siteName: e.target.value });
                   if (settingsErrors.siteName) setSettingsErrors((prev) => ({ ...prev, siteName: undefined }));
                 }}
                 aria-required="true"
@@ -111,9 +117,9 @@ export const ContentSettingsSection: React.FC<ContentSettingsSectionProps> = ({
               </FieldLabel>
               <Input
                 id="settings-sitedesc"
-                value={systemSettings.siteDescription}
+                value={draftSettings.siteDescription}
                 onChange={(e) =>
-                  setSystemSettings({ ...systemSettings, siteDescription: e.target.value })
+                  setDraftSettings({ ...draftSettings, siteDescription: e.target.value })
                 }
                 className="text-sm"
               />
@@ -132,9 +138,9 @@ export const ContentSettingsSection: React.FC<ContentSettingsSectionProps> = ({
               <Input
                 id="settings-email"
                 type="email"
-                value={systemSettings.contactEmail}
+                value={draftSettings.contactEmail}
                 onChange={(e) => {
-                  setSystemSettings({ ...systemSettings, contactEmail: e.target.value });
+                  setDraftSettings({ ...draftSettings, contactEmail: e.target.value });
                   if (settingsErrors.contactEmail) setSettingsErrors((prev) => ({ ...prev, contactEmail: undefined }));
                 }}
                 aria-required="true"
@@ -150,9 +156,9 @@ export const ContentSettingsSection: React.FC<ContentSettingsSectionProps> = ({
               </FieldLabel>
               <Input
                 id="settings-phone"
-                value={systemSettings.contactPhone}
+                value={draftSettings.contactPhone}
                 onChange={(e) => {
-                  setSystemSettings({ ...systemSettings, contactPhone: e.target.value });
+                  setDraftSettings({ ...draftSettings, contactPhone: e.target.value });
                   if (settingsErrors.contactPhone) setSettingsErrors((prev) => ({ ...prev, contactPhone: undefined }));
                 }}
                 aria-required="true"
@@ -169,9 +175,9 @@ export const ContentSettingsSection: React.FC<ContentSettingsSectionProps> = ({
               <Textarea
                 id="settings-address"
                 rows={2}
-                value={systemSettings.address}
+                value={draftSettings.address}
                 onChange={(e) => {
-                  setSystemSettings({ ...systemSettings, address: e.target.value });
+                  setDraftSettings({ ...draftSettings, address: e.target.value });
                   if (settingsErrors.address) setSettingsErrors((prev) => ({ ...prev, address: undefined }));
                 }}
                 aria-required="true"
@@ -193,13 +199,13 @@ export const ContentSettingsSection: React.FC<ContentSettingsSectionProps> = ({
               <div className="flex items-center gap-3">
                 <Input
                   type="color"
-                  value={systemSettings.primaryColor}
+                  value={draftSettings.primaryColor}
                   onChange={(e) =>
-                    setSystemSettings({ ...systemSettings, primaryColor: e.target.value })
+                    setDraftSettings({ ...draftSettings, primaryColor: e.target.value })
                   }
                   className="w-14 h-10 p-1 cursor-pointer"
                 />
-                <span className="font-mono text-xs">{systemSettings.primaryColor}</span>
+                <span className="font-mono text-xs">{draftSettings.primaryColor}</span>
               </div>
             </div>
             <div className="space-y-1">
@@ -207,13 +213,13 @@ export const ContentSettingsSection: React.FC<ContentSettingsSectionProps> = ({
               <div className="flex items-center gap-3">
                 <Input
                   type="color"
-                  value={systemSettings.secondaryColor}
+                  value={draftSettings.secondaryColor}
                   onChange={(e) =>
-                    setSystemSettings({ ...systemSettings, secondaryColor: e.target.value })
+                    setDraftSettings({ ...draftSettings, secondaryColor: e.target.value })
                   }
                   className="w-14 h-10 p-1 cursor-pointer"
                 />
-                <span className="font-mono text-xs">{systemSettings.secondaryColor}</span>
+                <span className="font-mono text-xs">{draftSettings.secondaryColor}</span>
               </div>
             </div>
           </div>
@@ -225,15 +231,15 @@ export const ContentSettingsSection: React.FC<ContentSettingsSectionProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <MediaUploader
               label="School Official Crest / Logo"
-              value={systemSettings.logo}
-              onChange={(url) => setSystemSettings({ ...systemSettings, logo: url })}
+              value={draftSettings.logo}
+              onChange={(url) => setDraftSettings({ ...draftSettings, logo: url })}
               folder="branding"
               aspectRatio="square"
             />
             <MediaUploader
               label="Browser Favicon Icon"
-              value={systemSettings.favicon}
-              onChange={(url) => setSystemSettings({ ...systemSettings, favicon: url })}
+              value={draftSettings.favicon}
+              onChange={(url) => setDraftSettings({ ...draftSettings, favicon: url })}
               folder="branding"
               aspectRatio="square"
             />
@@ -247,11 +253,11 @@ export const ContentSettingsSection: React.FC<ContentSettingsSectionProps> = ({
             <label className="flex items-center gap-2 p-3 rounded-lg border border-border/60 bg-muted/20 cursor-pointer">
               <input
                 type="checkbox"
-                checked={systemSettings.features.enableGallery}
+                checked={draftSettings.features.enableGallery}
                 onChange={(e) =>
-                  setSystemSettings({
-                    ...systemSettings,
-                    features: { ...systemSettings.features, enableGallery: e.target.checked },
+                  setDraftSettings({
+                    ...draftSettings,
+                    features: { ...draftSettings.features, enableGallery: e.target.checked },
                   })
                 }
                 className="rounded"
@@ -261,11 +267,11 @@ export const ContentSettingsSection: React.FC<ContentSettingsSectionProps> = ({
             <label className="flex items-center gap-2 p-3 rounded-lg border border-border/60 bg-muted/20 cursor-pointer">
               <input
                 type="checkbox"
-                checked={systemSettings.features.enableNews}
+                checked={draftSettings.features.enableNews}
                 onChange={(e) =>
-                  setSystemSettings({
-                    ...systemSettings,
-                    features: { ...systemSettings.features, enableNews: e.target.checked },
+                  setDraftSettings({
+                    ...draftSettings,
+                    features: { ...draftSettings.features, enableNews: e.target.checked },
                   })
                 }
                 className="rounded"
@@ -281,11 +287,11 @@ export const ContentSettingsSection: React.FC<ContentSettingsSectionProps> = ({
           <label className="flex items-center gap-2 cursor-pointer">
             <input
               type="checkbox"
-              checked={systemSettings.maintenance.enabled}
+              checked={draftSettings.maintenance.enabled}
               onChange={(e) =>
-                setSystemSettings({
-                  ...systemSettings,
-                  maintenance: { ...systemSettings.maintenance, enabled: e.target.checked },
+                setDraftSettings({
+                  ...draftSettings,
+                  maintenance: { ...draftSettings.maintenance, enabled: e.target.checked },
                 })
               }
               className="rounded"
@@ -294,15 +300,15 @@ export const ContentSettingsSection: React.FC<ContentSettingsSectionProps> = ({
               Put Website into Maintenance Mode (admins only)
             </span>
           </label>
-          {systemSettings.maintenance.enabled && (
+          {draftSettings.maintenance.enabled && (
             <div className="pt-2">
               <Input
                 placeholder="Custom maintenance message displayed to visitors"
-                value={systemSettings.maintenance.message}
+                value={draftSettings.maintenance.message}
                 onChange={(e) =>
-                  setSystemSettings({
-                    ...systemSettings,
-                    maintenance: { ...systemSettings.maintenance, message: e.target.value },
+                  setDraftSettings({
+                    ...draftSettings,
+                    maintenance: { ...draftSettings.maintenance, message: e.target.value },
                   })
                 }
                 className="text-sm"

@@ -653,6 +653,10 @@ export function AdminDashboard({ user }: AdminDashboardProps) {
 
   const handleSaveAdmissions = () => {
     localStorage.setItem('aps_admission_settings', JSON.stringify(admissionSettings));
+    if (admissionForm) {
+      localStorage.setItem('aps_admission_form', JSON.stringify(admissionForm));
+      window.dispatchEvent(new StorageEvent('storage', { key: 'aps_admission_form', newValue: JSON.stringify(admissionForm), storageArea: localStorage, url: window.location.href }));
+    }
     addActivityLog('content', 'Updated admission settings');
     setEditingAdmission(false);
     showAlert('Admission settings saved successfully', { title: 'Saved', type: 'success' });
@@ -1033,8 +1037,11 @@ export function AdminDashboard({ user }: AdminDashboardProps) {
 
   // ========== SETTINGS SECTION HANDLERS ==========
 
-  const handleSaveSettings = () => {
-    localStorage.setItem('aps_system_settings', JSON.stringify(systemSettings));
+  const handleSaveSettings = (newSettings?: SystemSettings) => {
+    const toSave = newSettings || systemSettings;
+    setSystemSettings(toSave);
+    localStorage.setItem('aps_system_settings', JSON.stringify(toSave));
+    window.dispatchEvent(new StorageEvent('storage', { key: 'aps_system_settings', newValue: JSON.stringify(toSave), storageArea: localStorage, url: window.location.href }));
     addActivityLog('content', 'Admin updated system settings');
     showAlert('System settings saved successfully', { title: 'Settings Saved', type: 'success' });
   };
