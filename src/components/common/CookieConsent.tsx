@@ -131,6 +131,7 @@ export const CookieConsent: React.FC = () => {
                 size="sm"
                 onClick={handleAcceptAll}
                 className="flex-1 min-w-[100px] h-9 text-xs font-semibold bg-primary text-primary-foreground hover:bg-primary/90"
+                aria-label="Accept all cookies and privacy preferences"
               >
                 Accept All
               </Button>
@@ -139,6 +140,7 @@ export const CookieConsent: React.FC = () => {
                 variant="outline"
                 onClick={handleRejectNonEssential}
                 className="flex-1 min-w-[100px] h-9 text-xs font-medium"
+                aria-label="Accept essential cookies only"
               >
                 Essential Only
               </Button>
@@ -146,7 +148,8 @@ export const CookieConsent: React.FC = () => {
                 size="sm"
                 variant="ghost"
                 onClick={() => setShowModal(true)}
-                className="h-9 px-3 text-xs text-muted-foreground hover:text-foreground"
+                className="h-9 px-3 text-xs font-medium text-foreground/80 hover:text-foreground hover:bg-muted"
+                aria-label="Customize cookie settings"
               >
                 <SlidersHorizontal className="h-3.5 w-3.5 mr-1.5" />
                 Customize

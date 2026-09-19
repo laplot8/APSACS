@@ -3,7 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-route
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useEffect, useState, lazy, Suspense } from "react";
 import SeoManager from "@/components/seo/SeoManager";
 
 import { AuthProvider } from "@/contexts/AuthContext";
@@ -11,21 +11,32 @@ import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 
 import Layout from "@/components/layout/Layout";
 
-// Pages
+// Eagerly load homepage for zero initial delay
 import Index from "./pages/Index";
-import About from "./pages/About";
-import Admissions from "./pages/Admissions";
-import News from "./pages/News";
-import Teachers from "./pages/Teachers";
-import Gallery from "./pages/Gallery";
-import Portal from "./pages/Portal";
-import Contact from "./pages/Contact";
-import Auth from "./pages/Auth";
-import ForgotPassword from "./pages/ForgotPassword";
-import Dashboard from "./pages/Dashboard";
-import PrivacyPolicy from "./pages/PrivacyPolicy";
-import TermsAndConditions from "./pages/TermsAndConditions";
-import NotFound from "./pages/NotFound";
+
+// Lazy load secondary & heavy pages to minimize initial bundle size
+const About = lazy(() => import("./pages/About"));
+const Admissions = lazy(() => import("./pages/Admissions"));
+const News = lazy(() => import("./pages/News"));
+const Teachers = lazy(() => import("./pages/Teachers"));
+const Gallery = lazy(() => import("./pages/Gallery"));
+const Portal = lazy(() => import("./pages/Portal"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Auth = lazy(() => import("./pages/Auth"));
+const ForgotPassword = lazy(() => import("./pages/ForgotPassword"));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const TermsAndConditions = lazy(() => import("./pages/TermsAndConditions"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+
+const PageFallback = () => (
+  <div className="min-h-[50vh] flex items-center justify-center p-6">
+    <div className="text-center space-y-2">
+      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto"></div>
+      <p className="text-xs text-muted-foreground font-medium animate-pulse">Loading...</p>
+    </div>
+  </div>
+);
 
 // Icons
 import { Search, Wrench } from "lucide-react";
@@ -304,43 +315,45 @@ function App() {
                 {/* Quick search shortcut pill (hidden on auth routes) */}
                 <SearchShortcutPill searchHintVisible={searchHintVisible} />
                 
-                <Routes>
-                  {/* CONTACT - Always accessible with Layout */}
-                  <Route element={<Layout />}>
-                    <Route path="/contact" element={<Contact />} />
-                  </Route>
-                  
-                  {/* AUTH ROUTES - Always accessible */}
-                  <Route path="/auth" element={<Auth />} />
-                  <Route path="/signin" element={<Navigate to="/auth" replace />} />
-                  <Route path="/signup" element={<Navigate to="/auth" replace />} />
-                  <Route path="/forgot-password" element={<ForgotPassword />} />
-                  
-                  {/* DASHBOARD - Always accessible with protection */}
-                  <Route path="/dashboard" element={
-                    <ProtectedRoute>
-                      <Dashboard />
-                    </ProtectedRoute>
-                  } />
-                  
-                  {/* OTHER PUBLIC ROUTES - With maintenance check */}
-                  <Route element={<Layout />}>
-                    <Route path="/" element={maintenance.enabled ? <MaintenancePage message={maintenance.message} /> : <Index />} />
-                    <Route path="/about" element={maintenance.enabled ? <MaintenancePage message={maintenance.message} /> : <About />} />
-                    <Route path="/admissions" element={maintenance.enabled ? <MaintenancePage message={maintenance.message} /> : <Admissions />} />
-                    <Route path="/news" element={maintenance.enabled ? <MaintenancePage message={maintenance.message} /> : <News />} />
-                    <Route path="/teachers" element={maintenance.enabled ? <MaintenancePage message={maintenance.message} /> : <Teachers />} />
-                    <Route path="/gallery" element={maintenance.enabled ? <MaintenancePage message={maintenance.message} /> : <Gallery />} />
-                    <Route path="/portal" element={maintenance.enabled ? <MaintenancePage message={maintenance.message} /> : <Portal />} />
-                    <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-                    <Route path="/privacy" element={<Navigate to="/privacy-policy" replace />} />
-                    <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
-                    <Route path="/terms" element={<Navigate to="/terms-and-conditions" replace />} />
-                  </Route>
-                  
-                  {/* 404 */}
-                  <Route path="*" element={<NotFound />} />
-                </Routes>
+                <Suspense fallback={<PageFallback />}>
+                  <Routes>
+                    {/* CONTACT - Always accessible with Layout */}
+                    <Route element={<Layout />}>
+                      <Route path="/contact" element={<Contact />} />
+                    </Route>
+                    
+                    {/* AUTH ROUTES - Always accessible */}
+                    <Route path="/auth" element={<Auth />} />
+                    <Route path="/signin" element={<Navigate to="/auth" replace />} />
+                    <Route path="/signup" element={<Navigate to="/auth" replace />} />
+                    <Route path="/forgot-password" element={<ForgotPassword />} />
+                    
+                    {/* DASHBOARD - Always accessible with protection */}
+                    <Route path="/dashboard" element={
+                      <ProtectedRoute>
+                        <Dashboard />
+                      </ProtectedRoute>
+                    } />
+                    
+                    {/* OTHER PUBLIC ROUTES - With maintenance check */}
+                    <Route element={<Layout />}>
+                      <Route path="/" element={maintenance.enabled ? <MaintenancePage message={maintenance.message} /> : <Index />} />
+                      <Route path="/about" element={maintenance.enabled ? <MaintenancePage message={maintenance.message} /> : <About />} />
+                      <Route path="/admissions" element={maintenance.enabled ? <MaintenancePage message={maintenance.message} /> : <Admissions />} />
+                      <Route path="/news" element={maintenance.enabled ? <MaintenancePage message={maintenance.message} /> : <News />} />
+                      <Route path="/teachers" element={maintenance.enabled ? <MaintenancePage message={maintenance.message} /> : <Teachers />} />
+                      <Route path="/gallery" element={maintenance.enabled ? <MaintenancePage message={maintenance.message} /> : <Gallery />} />
+                      <Route path="/portal" element={maintenance.enabled ? <MaintenancePage message={maintenance.message} /> : <Portal />} />
+                      <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                      <Route path="/privacy" element={<Navigate to="/privacy-policy" replace />} />
+                      <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+                      <Route path="/terms" element={<Navigate to="/terms-and-conditions" replace />} />
+                    </Route>
+                    
+                    {/* 404 */}
+                    <Route path="*" element={<NotFound />} />
+                  </Routes>
+                </Suspense>
               </BrowserRouter>
             </DialogProvider>
           </TooltipProvider>

@@ -308,6 +308,11 @@ const Index = () => {
             <img
               src={slide.image}
               alt={slide.title}
+              width="1920"
+              height="1080"
+              loading={index === 0 ? "eager" : "lazy"}
+              fetchPriority={index === 0 ? "high" : "auto"}
+              decoding={index === 0 ? "sync" : "async"}
               className="w-full h-full object-cover transition-transform duration-10000 hover:scale-105"
               onError={(e) => {
                 (e.target as HTMLImageElement).src = '/placeholder-image.jpg';
@@ -325,33 +330,35 @@ const Index = () => {
             {activeSlides[current]?.subtitle}
           </p>
           <div className="mx-auto">
-            <Link to={activeSlides[current]?.ctaLink || "/about"}>
+            <Link to={activeSlides[current]?.ctaLink || "/about"} aria-label={`${activeSlides[current]?.cta || 'Learn More'} about APS&C Garrison Academy Kharian`}>
               <Button size="lg" className="bg-secondary text-secondary-foreground hover:bg-secondary/90 font-bold text-sm sm:text-base px-6 py-3 shadow-lg transform transition-all duration-300 hover:scale-105 hover:shadow-xl">
                 {activeSlides[current]?.cta}
               </Button>
             </Link>
           </div>
-          <div className="flex justify-center gap-2 mt-6 sm:mt-8">
+          <div className="flex justify-center gap-1 sm:gap-2 mt-6 sm:mt-8">
             {activeSlides.map((_: any, i: number) => (
               <button 
                 key={i} 
                 onClick={() => setCurrent(i)} 
-                className={`w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full transition-all slider-dot ${i === current ? "bg-secondary scale-125 shadow" : "bg-primary-foreground/40 hover:bg-primary-foreground/70"}`} 
+                className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary cursor-pointer"
                 aria-label={`Go to slide ${i + 1}`}
-              />
+              >
+                <span className={`w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full transition-all slider-dot ${i === current ? "bg-secondary scale-125 shadow" : "bg-primary-foreground/40 hover:bg-primary-foreground/70"}`} />
+              </button>
             ))}
           </div>
         </div>
         <button 
           onClick={() => setCurrent((c) => (c - 1 + activeSlides.length) % activeSlides.length)} 
-          className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-10 p-1.5 sm:p-2 rounded-full bg-black/20 hover:bg-black/40 text-primary-foreground backdrop-blur transition-all"
+          className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-10 min-w-[44px] min-h-[44px] p-2 rounded-full bg-black/30 hover:bg-black/50 text-primary-foreground backdrop-blur transition-all flex items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
           aria-label="Previous slide"
         >
           <ChevronLeft className="h-6 w-6 sm:h-8 sm:w-8" />
         </button>
         <button 
           onClick={() => setCurrent((c) => (c + 1) % activeSlides.length)} 
-          className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-10 p-1.5 sm:p-2 rounded-full bg-black/20 hover:bg-black/40 text-primary-foreground backdrop-blur transition-all"
+          className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-10 min-w-[44px] min-h-[44px] p-2 rounded-full bg-black/30 hover:bg-black/50 text-primary-foreground backdrop-blur transition-all flex items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
           aria-label="Next slide"
         >
           <ChevronRight className="h-6 w-6 sm:h-8 sm:w-8" />
@@ -366,6 +373,10 @@ const Index = () => {
               <img 
                 src={principalPhoto} 
                 alt="Professor Dr. Syed Waqar Ali Rizvi - Principal" 
+                width="176"
+                height="176"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
             </div>

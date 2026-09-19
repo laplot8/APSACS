@@ -1,4 +1,11 @@
-const API_URL=(import.meta.env.VITE_API_URL?.trim()||'http://localhost:5000/api/v1').replace(/\/$/,'');
+function getNormalizedApiUrl(): string {
+  const raw = (import.meta.env.VITE_API_URL?.trim() || 'http://localhost:5000/api/v1').replace(/\/+$/, '');
+  if (raw.endsWith('/api/v1')) {
+    return raw;
+  }
+  return `${raw}/api/v1`;
+}
+const API_URL = getNormalizedApiUrl();
 const ACCESS='aps_access_token'; const REFRESH='aps_refresh_token'; const USER='aps_auth_user'; const REMEMBER='aps_auth_remember'; const REMEMBERED_EMAIL='aps_remembered_email';
 
 export type ApiEnvelope<T>={success:boolean;data:T;message?:string};
@@ -27,8 +34,9 @@ let refreshing:Promise<boolean>|null=null;
 async function refreshAccess(){if(refreshing)return refreshing;refreshing=(async()=>{const refreshToken=authStorage.getRefresh();if(!refreshToken)return false;try{const r=await fetch(`${API_URL}/auth/refresh-token`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({refreshToken})});if(!r.ok){authStorage.clear();return false;}const body=await r.json();authStorage.save(body.data,authStorage.remember());return true;}catch{return false;}finally{refreshing=null;}})();return refreshing;}
 export async function api<T>(path:string,init:RequestInit={},retry=true):Promise<T>{
  const headers=new Headers(init.headers); if(!headers.has('Content-Type')&&!(init.body instanceof FormData))headers.set('Content-Type','application/json'); const token=authStorage.getAccess();if(token)headers.set('Authorization',`Bearer ${token}`);
- let response:Response; try{response=await fetch(`${API_URL}${path}`,{...init,headers});}catch{throw new ApiError('Unable to reach the server. Please check your connection.',0);}
- if(response.status===401&&retry&&authStorage.getRefresh()&&await refreshAccess())return api<T>(path,init,false);
+ const cleanPath = path.startsWith('/') ? path : `/${path}`;
+ let response:Response; try{response=await fetch(`${API_URL}${cleanPath}`,{...init,headers});}catch{throw new ApiError('Unable to reach the server. Please check your connection.',0);}
+ if(response.status===401&&retry&&authStorage.getRefresh()&&await refreshAccess())return api<T>(cleanPath,init,false);
  const text=await response.text(); let payload:any={};try{payload=text?JSON.parse(text):{};}catch{payload={message:text};}
  if(!response.ok)throw new ApiError(payload.message||`Request failed (${response.status})`,response.status,payload);return payload.data as T;
 }

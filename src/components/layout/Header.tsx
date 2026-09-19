@@ -444,6 +444,7 @@ const Header = () => {
               onClick={cycleTheme}
               className="p-2 rounded-full hover:bg-primary/10 animate-theme-button relative overflow-hidden"
               title={getThemeTooltip()}
+              aria-label={`Switch theme (currently ${getThemeTooltip()})`}
             >
               <span className={`inline-block ${themeAnimation}`}>
                 {getThemeIcon()}
@@ -453,7 +454,7 @@ const Header = () => {
             {/* LOGIN / DASHBOARD BUTTON */}
             {user ? (
               <div className="flex items-center gap-2">
-                <Link to="/dashboard">
+                <Link to="/dashboard" aria-label="Go to User Dashboard">
                   <Button 
                     variant="default" 
                     size="sm" 
@@ -468,12 +469,13 @@ const Header = () => {
                   size="sm" 
                   onClick={handleLogout}
                   className="animate-button hover:bg-red-50 hover:text-red-600 hover:border-red-200"
+                  aria-label="Log out of account"
                 >
                   Logout
                 </Button>
               </div>
             ) : (
-              <Link to="/auth">
+              <Link to="/auth" aria-label="Sign in or register for portal account">
                 <Button 
                   variant="default" 
                   size="sm" 
@@ -494,6 +496,7 @@ const Header = () => {
             onClick={cycleTheme}
             className="p-2 rounded-full hover:bg-primary/10 animate-mobile-theme-btn relative overflow-hidden"
             title={getThemeTooltip()}
+            aria-label={`Switch theme (currently ${getThemeTooltip()})`}
           >
             <span className={`inline-block ${themeAnimation}`}>
               {getThemeIcon()}
@@ -501,7 +504,7 @@ const Header = () => {
           </button>
 
           {user ? (
-            <Link to="/dashboard">
+            <Link to="/dashboard" aria-label="User Dashboard">
               <Button 
                 variant="default" 
                 size="sm" 
@@ -512,7 +515,7 @@ const Header = () => {
               </Button>
             </Link>
           ) : (
-            <Link to="/auth">
+            <Link to="/auth" aria-label="Sign in to portal">
               <Button 
                 variant="default" 
                 size="sm" 

@@ -429,6 +429,7 @@ export const SearchBar = ({ variant = 'icon', className = '', onSelect }: Search
             if (onSelect) onSelect();
           }}
           className={`w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-muted/70 hover:bg-muted text-muted-foreground text-sm font-medium transition-colors border border-border/60 text-left shadow-sm ${className}`}
+          aria-label="Search website"
         >
           <Search className="h-4 w-4 shrink-0 text-primary" />
           <span className="flex-1 truncate">Search website...</span>
@@ -439,6 +440,7 @@ export const SearchBar = ({ variant = 'icon', className = '', onSelect }: Search
           onClick={() => setIsOpen(true)}
           className={`p-2 rounded-full hover:bg-primary/10 transition-all transform hover:scale-110 active:scale-95 relative group ${className}`}
           title="Search (Ctrl+K)"
+          aria-label="Open website search modal"
         >
           <Search className="h-5 w-5" />
           <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-xs bg-gray-900 text-white px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
@@ -463,6 +465,7 @@ export const SearchBar = ({ variant = 'icon', className = '', onSelect }: Search
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search entire website... (Ctrl+K)"
+                aria-label="Search entire website"
                 className="w-full pl-12 pr-12 py-4 text-lg bg-transparent focus:outline-none text-foreground"
                 autoFocus
               />
@@ -470,6 +473,7 @@ export const SearchBar = ({ variant = 'icon', className = '', onSelect }: Search
                 <button
                   onClick={() => setQuery('')}
                   className="absolute right-4 top-1/2 -translate-y-1/2 p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800"
+                  aria-label="Clear search input"
                 >
                   <X className="h-5 w-5 text-gray-400" />
                 </button>
