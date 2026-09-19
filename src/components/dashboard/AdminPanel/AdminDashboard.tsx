@@ -48,7 +48,7 @@ import {
 
 const defaultSliders: HomeSlider[] = [
   { id: 'slide-1', title: 'Welcome to APS School & College', subtitle: 'Shaping minds, building character, and preparing students for a bright future.', cta: 'Explore More', ctaLink: '/about', image: '/slider-1.jpg', active: true, order: 1 },
-  { id: 'slide-2', title: 'Excellence in Education', subtitle: 'Providing quality education under the APSACS system since 1978.', cta: 'Learn More', ctaLink: '/about', image: '/slider-2.jpg', active: true, order: 2 },
+  { id: 'slide-2', title: 'Excellence in Education', subtitle: 'Providing quality education under the APSACS system since 1978.', cta: 'Explore Our School', ctaLink: '/about', image: '/slider-2.jpg', active: true, order: 2 },
   { id: 'slide-3', title: 'Admissions Open 2025-26', subtitle: 'Join our family of scholars and achievers. Apply today!', cta: 'Apply Now', ctaLink: '/admissions', image: '/slider-3.jpg', active: true, order: 3 },
 ];
 

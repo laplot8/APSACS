@@ -26,7 +26,7 @@ const defaultSlides = [
     id: 'slide-1',
     title: "Welcome to GAK School & College", 
     subtitle: "Shaping minds, building character, and preparing students for a bright future.", 
-    cta: "Explore More",
+    cta: "Explore Our School",
     ctaLink: "/about",
     image: "/slider-1.jpg",
     active: true
@@ -35,7 +35,7 @@ const defaultSlides = [
     id: 'slide-2',
     title: "Excellence in Education", 
     subtitle: "Providing quality education under the APSACS system since 1978.", 
-    cta: "Learn More",
+    cta: "Explore Our School",
     ctaLink: "/about",
     image: "/slider-2.jpg",
     active: true
@@ -350,8 +350,17 @@ const Index = () => {
           </p>
           <div className="mx-auto">
             <Button asChild size="lg" className="bg-secondary text-secondary-foreground hover:bg-secondary/90 font-bold text-sm sm:text-base px-6 py-3 shadow-lg transform transition-all duration-300 hover:scale-105 hover:shadow-xl">
-              <Link to={activeSlides[current]?.ctaLink || "/about"} aria-label={`${activeSlides[current]?.cta || 'Learn More'} about APS&C Garrison Academy Kharian`}>
-                {activeSlides[current]?.cta}
+              <Link 
+                to={activeSlides[current]?.ctaLink || "/about"} 
+                aria-label={`${
+                  (!activeSlides[current]?.cta || activeSlides[current]?.cta === 'Learn More' || activeSlides[current]?.cta === 'Explore More')
+                    ? 'Explore Our School'
+                    : activeSlides[current]?.cta
+                } - APS&C Garrison Academy Kharian`}
+              >
+                {(!activeSlides[current]?.cta || activeSlides[current]?.cta === 'Learn More' || activeSlides[current]?.cta === 'Explore More')
+                  ? 'Explore Our School'
+                  : activeSlides[current]?.cta}
               </Link>
             </Button>
           </div>
@@ -508,7 +517,7 @@ const Index = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
               { icon: GraduationCap, title: "Admissions Open", desc: "Join our academic community for session 2025-26.", link: "/admissions", cta: "Apply Now" },
-              { icon: Newspaper, title: "News & Events", desc: "Stay updated with the latest happenings at GAK.", link: "/news", cta: "Read More" },
+              { icon: Newspaper, title: "News & Events", desc: "Stay updated with the latest happenings at GAK.", link: "/news", cta: "School News & Events" },
               { icon: Image, title: "Photo Gallery", desc: "Explore moments captured at our school events.", link: "/gallery", cta: "View Photos" },
             ].map((item, index) => (
               <Card 
