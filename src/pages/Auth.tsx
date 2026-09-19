@@ -756,7 +756,7 @@ export default function Auth() {
 
   // Responsive Branding Header Component
   const SchoolBrandHeader = () => (
-    <div className="w-full max-w-md sm:max-w-2xl mb-6 flex flex-col items-center text-center">
+    <div className="w-full max-w-md sm:max-w-2xl mb-3 md:mb-4 flex flex-col items-center text-center">
       <Link 
         to="/" 
         className="group inline-flex items-center gap-3 px-4 py-2 rounded-full bg-card/90 hover:bg-card border border-border/70 shadow-sm hover:shadow transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
@@ -783,15 +783,15 @@ export default function Auth() {
 
   if (showForgotPassword) {
     return (
-      <div className={`min-h-screen bg-muted/40 flex flex-col items-center justify-center py-10 px-4 sm:px-6 transition-all duration-500 ease-out ${
+      <div className={`min-h-screen bg-muted/40 flex flex-col items-center justify-center py-3 sm:py-6 px-4 sm:px-6 transition-all duration-500 ease-out ${
         isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
       }`}>
         <SchoolBrandHeader />
         
         <Card className="w-full max-w-md bg-card border border-border/80 shadow-xl rounded-2xl overflow-hidden">
-          <CardHeader className="text-center pb-2 pt-6">
-            <div className="mx-auto w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-3 shadow-inner">
-              <KeyRound className="h-6 w-6 text-primary" />
+          <CardHeader className="text-center pb-2 pt-4 sm:pt-5">
+            <div className="mx-auto w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-2 sm:mb-3 shadow-inner">
+              <KeyRound className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
             </div>
             <CardTitle className="text-2xl font-bold tracking-tight text-foreground">
               Reset Password
@@ -809,7 +809,7 @@ export default function Auth() {
   }
 
   return (
-    <div className={`min-h-screen bg-muted/40 flex flex-col items-center justify-center py-10 px-4 sm:px-6 transition-all duration-500 ease-out ${
+    <div className={`min-h-screen bg-muted/40 flex flex-col items-center justify-center py-3 sm:py-6 px-4 sm:px-6 transition-all duration-500 ease-out ${
       isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
     }`}>
       {/* Intentional School Branding Header */}
@@ -818,12 +818,12 @@ export default function Auth() {
       <Card className={`w-full transition-all duration-300 ${
         activeTab === 'signup' ? 'max-w-md sm:max-w-2xl' : 'max-w-md'
       } bg-card border border-border/80 shadow-xl rounded-2xl overflow-hidden`}>
-        <CardHeader className="text-center pb-2 pt-6">
-          <div className="mx-auto w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-3 shadow-inner">
+        <CardHeader className="text-center pb-2 pt-4 sm:pt-5">
+          <div className="mx-auto w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-2 sm:mb-3 shadow-inner">
             {activeTab === 'signin' ? (
-              <LogIn className="h-6 w-6 text-primary" />
+              <LogIn className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
             ) : (
-              <UserPlus className="h-6 w-6 text-primary" />
+              <UserPlus className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
             )}
           </div>
           <CardTitle className="text-2xl font-bold tracking-tight text-foreground">
@@ -836,9 +836,9 @@ export default function Auth() {
           </p>
         </CardHeader>
 
-        <CardContent className="pt-4 pb-6 px-5 sm:px-6">
+        <CardContent className="pt-3 pb-5 px-5 sm:px-6">
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-2 p-1 bg-muted/70 rounded-xl mb-6 h-auto">
+            <TabsList className="grid w-full grid-cols-2 p-1 bg-muted/70 rounded-xl mb-4 sm:mb-5 h-auto">
               <TabsTrigger 
                 value="signin" 
                 onClick={() => setActiveTab('signin')}

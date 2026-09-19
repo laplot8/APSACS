@@ -120,19 +120,30 @@
 }
 
 @keyframes ticker {
-  0% { transform: translateX(100%); }
-  100% { transform: translateX(-100%); }
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
 .animate-ticker {
-  animation: ticker 25s linear infinite;
+  animation: ticker 30s linear infinite;
   display: inline-flex;
+  will-change: transform;
+}
+
+@media (max-width: 768px) {
+  .animate-ticker {
+    animation-duration: 40s;
+  }
 }
 
 @media (hover: hover) {
   .animate-ticker:hover {
     animation-play-state: paused;
   }
+}
+
+.animate-ticker:active {
+  animation-play-state: paused;
 }
 
 /* Production polish: consistent typography, focus, sizing and motion accessibility. */

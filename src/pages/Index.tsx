@@ -534,14 +534,19 @@ const Index = () => {
       </section>
 
       {/* News Ticker */}
-      <section className="bg-secondary py-3.5 overflow-hidden border-y border-secondary/80 group">
-        <div className="flex whitespace-nowrap animate-ticker group-hover:[animation-play-state:paused]">
-          {announcements.filter((a: any) => a.active !== false).map((ann: any, i: number) => (
-            <span key={ann.id} className="mx-8 text-secondary-foreground font-medium text-xs sm:text-sm tracking-wide inline-flex items-center gap-2">
-              <span className="inline-block w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-              {ann.text}
-            </span>
-          ))}
+      <section className="bg-secondary py-3 sm:py-3.5 overflow-hidden border-y border-secondary/80 select-none">
+        <div className="flex w-max whitespace-nowrap animate-ticker active:[animation-play-state:paused]">
+          {(() => {
+            const activeAnnouncements = announcements.filter((a: any) => a.active !== false);
+            const list = activeAnnouncements.length > 0 ? activeAnnouncements : [];
+            const duplicated = [...list, ...list];
+            return duplicated.map((ann: any, i: number) => (
+              <span key={`${ann.id || i}-${i}`} className="mx-4 sm:mx-8 text-secondary-foreground font-medium text-xs sm:text-sm tracking-wide inline-flex items-center gap-2">
+                <span className="inline-block w-2 h-2 rounded-full bg-primary animate-pulse flex-shrink-0"></span>
+                <span>{ann.text}</span>
+              </span>
+            ));
+          })()}
         </div>
       </section>
     </div>

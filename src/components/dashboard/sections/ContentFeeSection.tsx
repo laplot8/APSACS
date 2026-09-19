@@ -71,18 +71,18 @@ export const ContentFeeSection: React.FC<ContentFeeSectionProps> = ({
       </div>
 
       {/* Add Form */}
-      <div className="bg-muted/30 p-4 rounded-xl border border-border/60">
-        <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
-          Add New Class Fee
+      <div className="bg-muted/30 p-4 sm:p-5 rounded-xl border border-border/60">
+        <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3 flex items-center gap-1.5">
+          <PlusCircle className="h-3.5 w-3.5 text-primary" /> Add New Class Fee
         </h4>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-start">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
           <div>
             <FieldLabel htmlFor="fee-class" required error={feeErrors.class}>
               Class / Category
             </FieldLabel>
             <Input
               id="fee-class"
-              placeholder="e.g. Class 1 or Senior Wing"
+              placeholder="e.g. Class 1 or Senior"
               value={newFeeEntry.class || newFeeEntry.category || ''}
               onChange={(e) => {
                 setNewFeeEntry({ ...newFeeEntry, class: e.target.value, category: e.target.value });
@@ -91,7 +91,7 @@ export const ContentFeeSection: React.FC<ContentFeeSectionProps> = ({
               aria-required="true"
               aria-invalid={!!feeErrors.class}
               aria-describedby={feeErrors.class ? "fee-class-error" : undefined}
-              className={cn("text-sm", feeErrors.class && "border-destructive focus-visible:ring-destructive")}
+              className={cn("text-sm h-10", feeErrors.class && "border-destructive focus-visible:ring-destructive")}
             />
             <FieldError id="fee-class-error" error={feeErrors.class} />
           </div>
@@ -114,7 +114,7 @@ export const ContentFeeSection: React.FC<ContentFeeSectionProps> = ({
               aria-required="true"
               aria-invalid={!!feeErrors.admissionFee}
               aria-describedby={feeErrors.admissionFee ? "fee-admission-error" : undefined}
-              className={cn("text-sm", feeErrors.admissionFee && "border-destructive focus-visible:ring-destructive")}
+              className={cn("text-sm h-10", feeErrors.admissionFee && "border-destructive focus-visible:ring-destructive")}
             />
             <FieldError id="fee-admission-error" error={feeErrors.admissionFee} />
           </div>
@@ -137,7 +137,7 @@ export const ContentFeeSection: React.FC<ContentFeeSectionProps> = ({
               aria-required="true"
               aria-invalid={!!feeErrors.tuitionFee}
               aria-describedby={feeErrors.tuitionFee ? "fee-tuition-error" : undefined}
-              className={cn("text-sm", feeErrors.tuitionFee && "border-destructive focus-visible:ring-destructive")}
+              className={cn("text-sm h-10", feeErrors.tuitionFee && "border-destructive focus-visible:ring-destructive")}
             />
             <FieldError id="fee-tuition-error" error={feeErrors.tuitionFee} />
           </div>
@@ -156,13 +156,13 @@ export const ContentFeeSection: React.FC<ContentFeeSectionProps> = ({
                 const val = e.target.value === '' ? 0 : parseInt(e.target.value, 10) || 0;
                 setNewFeeEntry({ ...newFeeEntry, annualCharges: val });
               }}
-              className="text-sm"
+              className="text-sm h-10"
             />
           </div>
 
-          <div className="pt-6">
-            <Button onClick={handleAddSubmit} className="w-full text-sm bg-primary text-primary-foreground font-semibold h-10">
-              <PlusCircle className="h-4 w-4 mr-1" />
+          <div>
+            <Button onClick={handleAddSubmit} className="w-full text-sm bg-primary text-primary-foreground font-semibold h-10 shadow-sm transition-all whitespace-nowrap">
+              <PlusCircle className="h-4 w-4 mr-1.5" />
               Add Entry
             </Button>
           </div>
