@@ -454,16 +454,17 @@ const Header = () => {
             {/* LOGIN / DASHBOARD BUTTON */}
             {user ? (
               <div className="flex items-center gap-2">
-                <Link to="/dashboard" aria-label="Go to User Dashboard">
-                  <Button 
-                    variant="default" 
-                    size="sm" 
-                    className="bg-primary animate-button"
-                  >
+                <Button 
+                  asChild
+                  variant="default" 
+                  size="sm" 
+                  className="bg-primary animate-button"
+                >
+                  <Link to="/dashboard" aria-label="Go to User Dashboard">
                     <User className="h-4 w-4 mr-1 transition-transform duration-300 group-hover:scale-110" />
                     Dashboard
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
                 <Button 
                   variant="outline" 
                   size="sm" 
@@ -475,16 +476,17 @@ const Header = () => {
                 </Button>
               </div>
             ) : (
-              <Link to="/auth" aria-label="Sign in or register for portal account">
-                <Button 
-                  variant="default" 
-                  size="sm" 
-                  className="bg-primary animate-button group"
-                >
+              <Button 
+                asChild
+                variant="default" 
+                size="sm" 
+                className="bg-primary animate-button group"
+              >
+                <Link to="/auth" aria-label="Sign in or register for portal account">
                   <LogIn className="h-4 w-4 mr-1 transition-transform duration-300 group-hover:translate-x-1" />
                   Login / Sign Up
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             )}
           </div>
         </nav>
@@ -504,27 +506,29 @@ const Header = () => {
           </button>
 
           {user ? (
-            <Link to="/dashboard" aria-label="User Dashboard">
-              <Button 
-                variant="default" 
-                size="sm" 
-                className="bg-primary animate-button"
-              >
+            <Button 
+              asChild
+              variant="default" 
+              size="sm" 
+              className="bg-primary animate-button"
+            >
+              <Link to="/dashboard" aria-label="User Dashboard">
                 <User className="h-4 w-4 sm:mr-1.5" />
                 <span className="hidden sm:inline text-xs font-semibold">Dashboard</span>
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           ) : (
-            <Link to="/auth" aria-label="Sign in to portal">
-              <Button 
-                variant="default" 
-                size="sm" 
-                className="bg-primary animate-button"
-              >
+            <Button 
+              asChild
+              variant="default" 
+              size="sm" 
+              className="bg-primary animate-button"
+            >
+              <Link to="/auth" aria-label="Sign in to portal">
                 <LogIn className="h-4 w-4 sm:mr-1.5" />
                 <span className="hidden sm:inline text-xs font-semibold">Login</span>
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           )}
           
           <Button 

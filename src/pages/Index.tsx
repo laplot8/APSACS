@@ -5,9 +5,20 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { GraduationCap, Newspaper, Image, FlaskConical, Palette, BarChart3, Monitor, ChevronLeft, ChevronRight, Users, Award, Clock } from "lucide-react";
 import principalPhoto from "@/assets/principal-photo.jpg";
+import principalPhotoWebp350 from "@/assets/principal-photo-350.webp";
+import principalPhotoWebp674 from "@/assets/principal-photo-674.webp";
 
 // ✅ Import AnimatedCounter component
 import { AnimatedCounter } from "@/components/AnimatedCounter";
+
+const getSliderSrcSet = (imagePath: string) => {
+  if (typeof imagePath === 'string') {
+    if (imagePath.includes('slider-1')) return '/slider-1-768.webp 768w, /slider-1-1280.webp 1280w, /slider-1.jpg 1920w';
+    if (imagePath.includes('slider-2')) return '/slider-2-768.webp 768w, /slider-2-1280.webp 1280w, /slider-2.jpg 1920w';
+    if (imagePath.includes('slider-3')) return '/slider-3-768.webp 768w, /slider-3-1280.webp 1280w, /slider-3.jpg 1920w';
+  }
+  return undefined;
+};
 
 // Default slides
 const defaultSlides = [
@@ -279,20 +290,23 @@ const Index = () => {
         }
         
         .slider-dot {
-          transition: all 0.3s ease;
+          transition: transform 0.3s ease, opacity 0.3s ease;
+          will-change: transform, opacity;
         }
         
         .slider-dot:hover {
           transform: scale(1.3);
-          background-color: hsl(var(--secondary));
+          opacity: 1;
         }
         
         .slider-arrow {
-          transition: all 0.3s ease;
+          transition: transform 0.3s ease, opacity 0.3s ease;
+          will-change: transform, opacity;
         }
         
         .slider-arrow:hover {
-          transform: scale(1.2);
+          transform: scale(1.15);
+          opacity: 1;
         }
       `}</style>
 
@@ -305,19 +319,24 @@ const Index = () => {
               index === current ? 'opacity-100' : 'opacity-0 pointer-events-none'
             }`}
           >
-            <img
-              src={slide.image}
-              alt={slide.title}
-              width="1920"
-              height="1080"
-              loading={index === 0 ? "eager" : "lazy"}
-              fetchPriority={index === 0 ? "high" : "auto"}
-              decoding={index === 0 ? "sync" : "async"}
-              className="w-full h-full object-cover transition-transform duration-10000 hover:scale-105"
-              onError={(e) => {
-                (e.target as HTMLImageElement).src = '/placeholder-image.jpg';
-              }}
-            />
+            <picture className="w-full h-full block">
+              {getSliderSrcSet(slide.image) && (
+                <source srcSet={getSliderSrcSet(slide.image)} sizes="(max-width: 768px) 100vw, 100vw" type="image/webp" />
+              )}
+              <img
+                src={slide.image}
+                alt={slide.title}
+                width="1920"
+                height="1080"
+                loading={index === 0 ? "eager" : "lazy"}
+                fetchPriority={index === 0 ? "high" : "auto"}
+                decoding={index === 0 ? "sync" : "async"}
+                className="w-full h-full object-cover transition-transform duration-10000 hover:scale-105"
+                onError={(e) => {
+                  (e.target as HTMLImageElement).src = '/placeholder-image.jpg';
+                }}
+              />
+            </picture>
             <div className="absolute inset-0 bg-primary/75 backdrop-brightness-90" />
           </div>
         ))}
@@ -330,11 +349,11 @@ const Index = () => {
             {activeSlides[current]?.subtitle}
           </p>
           <div className="mx-auto">
-            <Link to={activeSlides[current]?.ctaLink || "/about"} aria-label={`${activeSlides[current]?.cta || 'Learn More'} about APS&C Garrison Academy Kharian`}>
-              <Button size="lg" className="bg-secondary text-secondary-foreground hover:bg-secondary/90 font-bold text-sm sm:text-base px-6 py-3 shadow-lg transform transition-all duration-300 hover:scale-105 hover:shadow-xl">
+            <Button asChild size="lg" className="bg-secondary text-secondary-foreground hover:bg-secondary/90 font-bold text-sm sm:text-base px-6 py-3 shadow-lg transform transition-all duration-300 hover:scale-105 hover:shadow-xl">
+              <Link to={activeSlides[current]?.ctaLink || "/about"} aria-label={`${activeSlides[current]?.cta || 'Learn More'} about APS&C Garrison Academy Kharian`}>
                 {activeSlides[current]?.cta}
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
           <div className="flex justify-center gap-1 sm:gap-2 mt-6 sm:mt-8">
             {activeSlides.map((_: any, i: number) => (
@@ -370,15 +389,19 @@ const Index = () => {
         <div className="container grid md:grid-cols-[220px_1fr] gap-6 md:gap-10 items-center max-w-5xl mx-auto">
           <div className="flex flex-col items-center animate-principal group">
             <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden border-4 border-secondary shrink-0 principal-image shadow-md transition-all duration-500 group-hover:border-primary group-hover:shadow-xl">
-              <img 
-                src={principalPhoto} 
-                alt="Professor Dr. Syed Waqar Ali Rizvi - Principal" 
-                width="176"
-                height="176"
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-              />
+              <picture className="w-full h-full block">
+                <source srcSet={`${principalPhotoWebp350} 350w, ${principalPhotoWebp674} 674w`} sizes="(max-width: 640px) 144px, 176px" type="image/webp" />
+                <img 
+                  src={principalPhoto} 
+                  alt="Professor Dr. Syed Waqar Ali Rizvi - Principal" 
+                  width="176"
+                  height="176"
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="sync"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+              </picture>
             </div>
             <p className="font-bold text-primary mt-3 text-center transition-all duration-300 group-hover:text-secondary group-hover:scale-105">
               Professor Dr. Syed Waqar Ali Rizvi
@@ -503,11 +526,11 @@ const Index = () => {
                     {item.desc}
                   </p>
                   <div className="mt-auto pt-2 w-full">
-                    <Link to={item.link} className="inline-block w-full sm:w-auto">
-                      <Button variant="outline" className="w-full sm:w-auto min-h-[42px] border-primary/40 text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-200">
+                    <Button asChild variant="outline" className="w-full sm:w-auto min-h-[42px] border-primary/40 text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-200">
+                      <Link to={item.link} className="inline-block w-full sm:w-auto" aria-label={`${item.cta} - ${item.title}`}>
                         {item.cta}
-                      </Button>
-                    </Link>
+                      </Link>
+                    </Button>
                   </div>
                 </CardContent>
               </Card>

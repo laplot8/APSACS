@@ -14,8 +14,51 @@ const asyncHandler = (fn: (req: any, res: Response, next: NextFunction) => Promi
   (req: any, res: Response, next: NextFunction) => void fn(req, res, next).catch(next);
 
 export const contentController = {
+  getPublicBootstrap: asyncHandler(async (_req, res) => {
+    const [
+      homeRecord,
+      sliders,
+      announcements,
+      fees,
+      programs,
+      news,
+      settings,
+      admissionSettings,
+      categories,
+      departments
+    ] = await Promise.all([
+      prisma.homeContent.findUnique({ where: { id: 'default' } }),
+      prisma.homeSlider.findMany({ where: { active: true }, orderBy: [{ order: 'asc' }, { createdAt: 'asc' }] }),
+      prisma.announcement.findMany({ where: { active: true }, orderBy: { createdAt: 'desc' } }),
+      prisma.feeStructure.findMany({ where: { active: true }, orderBy: { category: 'asc' } }),
+      prisma.upcomingProgram.findMany({ where: { active: true }, orderBy: { createdAt: 'desc' } }),
+      prisma.newsItem.findMany({ where: { active: true }, orderBy: { date: 'desc' }, take: 10 }),
+      prisma.systemSetting.findUnique({ where: { id: 'default' } }),
+      prisma.admissionSetting.findUnique({ where: { id: 'default' } }),
+      prisma.galleryCategory.findMany({ where: { active: true }, orderBy: { name: 'asc' } }),
+      prisma.department.findMany({ where: { active: true }, orderBy: { name: 'asc' } })
+    ]);
+
+    res.set('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=600');
+    res.json({
+      success: true,
+      data: {
+        aps_home_content: homeRecord?.content ?? null,
+        aps_home_sliders: sliders,
+        aps_announcements: announcements,
+        aps_fee_structure: fees,
+        aps_upcoming_programs: programs,
+        aps_news: news,
+        aps_system_settings: settings,
+        aps_admissions: admissionSettings,
+        aps_gallery_categories: categories,
+        aps_department_options: departments
+      }
+    });
+  }),
   getHomeContent: asyncHandler(async (_req, res) => {
     const record = await prisma.homeContent.findUnique({ where: { id: 'default' } });
+    res.set('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=600');
     res.json({ success: true, data: record?.content ?? null });
   }),
   updateHomeContent: asyncHandler(async (req, res) => {

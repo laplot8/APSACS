@@ -32,6 +32,18 @@ async function hydratePublicContent(){
     try{const messages=await api<any[]>('/messages',{},false);if(messages!=null)writeCache('aps_contact_messages',messages);}catch{/* admin only */}
     try{const notifications=await api<any[]>('/notifications',{},false);if(notifications!=null)writeCache('aps_admin_notifications',notifications);}catch{/* authenticated users */}
   } else {
+    try {
+      const bootstrap = await api<Record<string, any>>('/home-content/bootstrap', {}, false);
+      if (bootstrap && typeof bootstrap === 'object') {
+        Object.entries(bootstrap).forEach(([key, val]) => {
+          if (val != null) writeCache(key, val);
+        });
+        return;
+      }
+    } catch {
+      /* fallback to individual requests if bootstrap endpoint unavailable */
+    }
+
     const publicContent:[string,string][]=[
       ['aps_home_content','/home-content'],['aps_home_sliders','/sliders'],['aps_announcements','/announcements'],['aps_fee_structure','/fee-structure'],['aps_upcoming_programs','/programs'],
       ['aps_gallery','/gallery'],['aps_gallery_videos','/gallery/videos'],['aps_gallery_categories','/categories'],['aps_department_options','/departments'],['aps_news','/news'],
